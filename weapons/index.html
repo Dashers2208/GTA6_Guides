@@ -19,8 +19,8 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/">Quest guide</a><a href="../collectibles/">Collectibles</a><a href="../discoveries/">Discoveries</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/" aria-current="page">Weapon stats</a></nav>
+<body data-mapurl="../map/">
+<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/">Quest guide</a><a href="../map/">Map</a><a href="../collectibles/">Collectibles</a><a href="../discoveries/">Discoveries</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/" aria-current="page">Weapon stats</a></nav>
 <style>.sitenav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#1a0a30;font:600 15px Archivo,system-ui,sans-serif}.sitenav a{color:#ffd7e8;text-decoration:none;min-height:32px;display:flex;align-items:center}.sitenav a:first-child{font:400 18px Anton,Impact,sans-serif;color:#fff;margin-right:auto}.sitenav a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff2e7e}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-hg" viewBox="0 0 64 26"><path d="M14 4h40v8H30l-3 3h-5l-3 9h-9l3-12H14z" fill="currentColor"/><path d="M24 12v4h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -99,6 +99,7 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 #more{display:block;margin:14px auto 0;min-height:46px;padding:0 26px;border-radius:23px;border:0;background:#2a0f4a;color:#fff;font-weight:800;cursor:pointer}
 .att{white-space:normal;min-width:190px}.tag{display:inline-block;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;padding:0 6px;margin:1px 3px 1px 0}.tag.sup{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#170d2b)}
 .foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:20px 0 40px}
+.kl{white-space:normal;min-width:150px}.kl a{color:var(--teal,#00898f);font-weight:700}.kl small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
 </style>
 <main class="w">
 <p id="count"></p>
@@ -113,6 +114,7 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 <th scope="col" class="r"><button type="button" data-k="p">Price</button></th>
 <th scope="col"><button type="button" data-k="att">Attachments</button></th>
 <th scope="col"><button type="button" data-k="loc">Where to get</button></th>
+<th scope="col"><button type="button" data-k="kl">Known locations</button></th>
 <th scope="col"><button type="button" data-k="m">Maker</button></th>
 <th scope="col"><button type="button" data-k="real">Based on</button></th>
 </tr></thead>
@@ -122,17 +124,19 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 </main>
 <footer class="foot w">
 <h2 style="color:var(--ink);font-size:26px">About the numbers</h2>
-<p>Stats, prices, makers and real-world models come from the GamesFuze GTA 6 weapons wiki (pulled December 16, 2026), which lists 211 weapons; one row didn't come through. Spot-checked against Mobalytics' weapon list, which matches on every gun compared (FF-50 8.5 damage, 7 accuracy, 3.5 handling, 7.5 range at $3,975; SMS-01, FF-SR, M350, Kalinga .50, Akulus). Total /40 simply adds the four bars, so it favours long-range rifles; sort by a single stat to pick a gun for a job. Melee weapons and throwables have no stat bars in the game. Blank prices mean Ammu-Nation doesn't sell it: most unique variants are mission rewards or world pickups, and a few are sold at Ammu-Nation. "Based on" is the real firearm the design draws from. Attachments: unique variants come with fixed parts and can't be modified. Named parts come from ShowGamer's and VGNW's lists of suppressed unique guns. Where only a count is shown, MeowDB records how many parts are fitted but not which ones. "None listed yet" means no guide has documented it, not that it has none. Pickup locations come from Space4Games' list of all 130 unique variants. The icons are drawn stand-ins, not the weapons' real look.</p>
+<p>Stats, prices, makers and real-world models come from the GamesFuze GTA 6 weapons wiki (pulled December 16, 2026), which lists 211 weapons; one row didn't come through. Spot-checked against Mobalytics' weapon list, which matches on every gun compared (FF-50 8.5 damage, 7 accuracy, 3.5 handling, 7.5 range at $3,975; SMS-01, FF-SR, M350, Kalinga .50, Akulus). Total /40 simply adds the four bars, so it favours long-range rifles; sort by a single stat to pick a gun for a job. Melee weapons and throwables have no stat bars in the game. Blank prices mean Ammu-Nation doesn't sell it: most unique variants are mission rewards or world pickups, and a few are sold at Ammu-Nation. "Based on" is the real firearm the design draws from. Attachments: unique variants come with fixed parts and can't be modified. Named parts come from ShowGamer's and VGNW's lists of suppressed unique guns. Where only a count is shown, MeowDB records how many parts are fitted but not which ones. "None listed yet" means no guide has documented it, not that it has none. Pickup locations come from Space4Games' list of all 130 unique variants. Known locations: Map opens where a unique variant is found, placed using the community's list of in-game places (area-only where no exact spot is known); Gun stores shows the 13 gun stores on the community map. The icons are drawn stand-ins, not the weapons' real look.</p>
 <p><a href="https://gamesfuze.com/gta-6-wiki/weapons/" target="_blank" rel="noopener">GamesFuze weapons wiki</a> · <a href="https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-weapons-list" target="_blank" rel="noopener">Mobalytics weapons list</a> · <a href="https://showgamer.com/en/guides/9229-kak-poluchit-glushitel-v-gta-6-gde-kupit-i-nayti-besplatno" target="_blank" rel="noopener">ShowGamer: suppressed weapons</a> · <a href="https://vgnw.net/guides/gta-6/can-you-modify-unique-weapons/" target="_blank" rel="noopener">VGNW: modifying unique weapons</a> · <a href="https://meowdb.com/gta6/unique-weapons" target="_blank" rel="noopener">MeowDB unique weapons</a> · <a href="https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/" target="_blank" rel="noopener">Space4Games unique weapon locations</a></p>
 </footer>
-<script src="wep.js?v=5f376bc0"></script>
+<script src="wep.js?v=af53984c"></script>
 <script>
 {
 const CATS=['Handgun','SMG','Assault Rifle','Tactical Rifle','Shotgun','Sniper Rifle','LMG','Launcher','Throwable','Melee'];
 const IC={Handgun:'hg',SMG:'smg','Assault Rifle':'ar','Tactical Rifle':'tr',Shotgun:'sg','Sniper Rifle':'sr',LMG:'lmg',Launcher:'ln',Throwable:'th',Melee:'ml'};
 const COL={Handgun:'#7b5cff',SMG:'#ff2e7e','Assault Rifle':'#14a5a1','Tactical Rifle':'#0b7471',Shotgun:'#e0711b','Sniper Rifle':'#1f7ad1',LMG:'#8a6fb0',Launcher:'#d63a3a',Throwable:'#6b8f2e',Melee:'#8a6fb0'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D=window.W.map(([n,c,so,base,d,a,h,r,p,m,real,att,loc])=>({n,c,so,base,d,a,h,r,p,m,real,att,loc,attT:att?(att[0]==='n'?att[1]:att[0]==='c'?(att[1]?att[1]+' part'+(att[1]>1?'s':'')+' fitted, not yet named':'Parts fitted, not yet named'):''):'',tt:d!=null?Math.round((d+a+h+r)*10)/10:null}));
+const MAPURL=document.body.dataset.mapurl||'https://dashers2208.github.io/GTA6_Guides/map/';
+const mapHref=(t,pts)=>MAPURL+'?t='+encodeURIComponent(t)+'&p='+encodeURIComponent(pts.map(p=>[p[0].replace(/[~|]/g,' '),p[1],p[2],p[3]].join('~')).join('|'));
+const D=window.W.map(([n,c,so,base,d,a,h,r,p,m,real,att,loc,kl])=>({n,c,so,base,d,a,h,r,p,m,real,att,loc,kl:kl||[],attT:att?(att[0]==='n'?att[1]:att[0]==='c'?(att[1]?att[1]+' part'+(att[1]>1?'s':'')+' fitted, not yet named':'Parts fitted, not yet named'):''):'',tt:d!=null?Math.round((d+a+h+r)*10)/10:null}));
 {const S=D.filter(x=>x.d!=null&&!x.so);const top=k=>S.reduce((m,x)=>x[k]>m[k]?x:m);
  const ties=k=>{const v=top(k)[k];return S.filter(x=>x[k]===v).map(x=>x.n).join(' and ')};
  const rows=[['d','damage'],['a','accuracy'],['h','handling'],['r','range']].map(([k,l])=>[top(k)[k],l+': '+ties(k)]);
@@ -147,7 +151,7 @@ const inV=x=>so==='all'||String(x.so)===so;
 function typeOpts(){const c={};D.filter(inV).forEach(x=>c[x.c]=(c[x.c]||0)+1);if(grp&&!c[grp])grp='';fg.innerHTML='<option value="">All Types</option>'+CATS.filter(k=>c[k]).map(k=>`<option value="${k}">${k} (${c[k]})</option>`).join('');fg.value=grp}
 function makerOpts(){const c={};D.filter(x=>inV(x)&&(!grp||x.c===grp)&&x.m).forEach(x=>c[x.m]=(c[x.m]||0)+1);const ks=Object.keys(c).sort();if(mk&&!c[mk])mk='';fcl.innerHTML='<option value="">All Makers</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=mk}
 fso.value=so;typeOpts();makerOpts();
-const KEY={n:x=>x.n.toLowerCase(),d:x=>x.d,a:x=>x.a,h:x=>x.h,r:x=>x.r,t:x=>x.tt,p:x=>x.p,m:x=>x.m?x.m+x.n:null,real:x=>x.real?x.real.toLowerCase():null,att:x=>!x.att?null:x.att[0]==='n'?100+x.att[1].split('·').length:x.att[0]==='c'?10+x.att[1]:1,loc:x=>x.loc?x.loc.toLowerCase():null};
+const KEY={n:x=>x.n.toLowerCase(),d:x=>x.d,a:x=>x.a,h:x=>x.h,r:x=>x.r,t:x=>x.tt,p:x=>x.p,m:x=>x.m?x.m+x.n:null,real:x=>x.real?x.real.toLowerCase():null,att:x=>!x.att?null:x.att[0]==='n'?100+x.att[1].split('·').length:x.att[0]==='c'?10+x.att[1]:1,loc:x=>x.loc?x.loc.toLowerCase():null,kl:x=>x.kl==='stores'?'~':x.kl.length?x.kl[0][0].toLowerCase():null};
 function list(){
  const L=D.filter(x=>inV(x)&&(!grp||x.c===grp)&&(!mk||x.m===mk)&&(!q||(x.n+' '+x.c+' '+x.m+' '+x.real+' '+x.base+' '+x.attT+' '+(x.loc||'')).toLowerCase().includes(q)));
  const f=KEY[sortK];
@@ -160,11 +164,11 @@ function render(){
  const L=list();
  document.getElementById('count').textContent=`${L.length} weapon${L.length===1?'':'s'}${L.length>shown?`, showing ${shown}`:''}`;
  document.getElementById('tb').innerHTML=L.slice(0,shown).map(x=>{const col=COL[x.c];
-  return `<tr><td class="nm"><div class="nmw"><span class="ic" style="--c:${col}"><svg aria-hidden="true"><use href="#i-${IC[x.c]}"/></svg></span><div><b>${esc(x.n)}${x.so?'<span class="so">Unique</span>':''}</b><small>${esc(x.so&&x.base?'Variant of the '+x.base:x.c)}</small></div></div></td>${cell(x.d,col)}${cell(x.a,col)}${cell(x.h,col)}${cell(x.r,col)}<td class="tot">${x.tt==null?'<span class="na">No stats</span>':`<b>${x.tt}</b>`}</td><td class="money">${x.p?'$'+x.p.toLocaleString('en-US'):(x.d==null?'<span class="na">–</span>':'<span class="na">Not sold</span>')}</td><td class="att">${attCell(x)}</td><td style="white-space:normal;min-width:200px">${x.loc?esc(x.loc):x.p?'<span class="na">Ammu-Nation</span>':'<span class="na">–</span>'}</td><td>${x.m?esc(x.m):'<span class="na">–</span>'}</td><td style="white-space:normal;min-width:180px">${x.real?esc(x.real):'<span class="na">–</span>'}</td></tr>`}).join('');
+  return `<tr><td class="nm"><div class="nmw"><span class="ic" style="--c:${col}"><svg aria-hidden="true"><use href="#i-${IC[x.c]}"/></svg></span><div><b>${esc(x.n)}${x.so?'<span class="so">Unique</span>':''}</b><small>${esc(x.so&&x.base?'Variant of the '+x.base:x.c)}</small></div></div></td>${cell(x.d,col)}${cell(x.a,col)}${cell(x.h,col)}${cell(x.r,col)}<td class="tot">${x.tt==null?'<span class="na">No stats</span>':`<b>${x.tt}</b>`}</td><td class="money">${x.p?'$'+x.p.toLocaleString('en-US'):(x.d==null?'<span class="na">–</span>':'<span class="na">Not sold</span>')}</td><td class="att">${attCell(x)}</td><td style="white-space:normal;min-width:200px">${x.loc?esc(x.loc):x.p?'<span class="na">Ammu-Nation</span>':'<span class="na">–</span>'}</td><td class="kl">${x.kl==='stores'?`<a href="${esc(mapHref('Gun stores',window.STORES))}" target="_blank" rel="noopener">Gun stores ↗</a>`:x.kl.length?`<a href="${esc(mapHref(x.n,x.kl))}" target="_blank" rel="noopener">Map ↗</a><small>${x.kl[0][3]==='area'?'Area: ':''}${esc(x.kl[0][0])}</small>`:'<span class="na">–</span>'}</td><td>${x.m?esc(x.m):'<span class="na">–</span>'}</td><td style="white-space:normal;min-width:180px">${x.real?esc(x.real):'<span class="na">–</span>'}</td></tr>`}).join('');
  const m=document.getElementById('more');m.style.display=L.length>shown?'block':'none';m.textContent=`Show ${Math.min(120,L.length-shown)} more`;
  document.querySelectorAll('th button').forEach(b=>{if(b.dataset.k===sortK)b.setAttribute('aria-sort',dir<0?'descending':'ascending');else b.removeAttribute('aria-sort')});
 }
-document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sortK)dir=-dir;else{sortK=k;dir=['n','m','real','loc'].includes(k)?1:-1}shown=120;saveS();render()});
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sortK)dir=-dir;else{sortK=k;dir=['n','m','real','loc','kl'].includes(k)?1:-1}shown=120;saveS();render()});
 fso.addEventListener('change',()=>{so=fso.value;typeOpts();makerOpts();shown=120;saveS();render()});
 fg.addEventListener('change',()=>{grp=fg.value;makerOpts();shown=120;saveS();render()});
 fcl.addEventListener('change',()=>{mk=fcl.value;shown=120;saveS();render()});

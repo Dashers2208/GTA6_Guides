@@ -20,10 +20,9 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/" aria-current="page">Quest guide</a><a href="../collectibles/">Collectibles</a><a href="../discoveries/">Discoveries</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/">Weapon stats</a></nav>
+<body data-mapurl="../map/">
+<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/" aria-current="page">Quest guide</a><a href="../map/">Map</a><a href="../collectibles/">Collectibles</a><a href="../discoveries/">Discoveries</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/">Weapon stats</a></nav>
 <style>.sitenav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#1a0a30;font:600 15px Archivo,system-ui,sans-serif}.sitenav a{color:#ffd7e8;text-decoration:none;min-height:32px;display:flex;align-items:center}.sitenav a:first-child{font:400 18px Anton,Impact,sans-serif;color:#fff;margin-right:auto}.sitenav a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff2e7e}</style>
-
 
 <style>
 .hero{background:linear-gradient(180deg,#2a0f4a 0%,#7a1a63 60%,#ff6a4d 100%);color:#fff;padding:26px 0 22px}
@@ -169,7 +168,7 @@ button{font:inherit;color:inherit}
 #pb li{margin:3px 0}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0}
 .facts dt{color:var(--mute);font-size:14px}
-.facts dd{margin:0}
+.facts dd{margin:0}.maplink{color:#00898f;font-weight:700;white-space:nowrap}
 .warn{background:light-dark(#fff1dc,#3b2a10);border-left:4px solid var(--sun);padding:8px 10px;border-radius:6px;margin-top:12px;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links button{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:4px 12px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600}
@@ -206,6 +205,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 <script src="d-ch3.js"></script>
 <script src="d-ch4.js"></script>
 <script src="d-ch5.js"></script>
+<script src="d-loc.js?v=722de0e4"></script>
 <script>
 {
 const {CH,E,D,AKA,S}=window.G;
@@ -371,7 +371,7 @@ function open(id){
  ph.innerHTML=`<div class="tag">${esc(chById[n.ch].name)} · ${tierName} · ${esc(laneName[n.lane])}</div><h2>${esc(n.label)}</h2>${AKA[id]?`<div class="tag">In your mission list: ${esc(AKA[id])}</div>`:''}<div class="tag">${IC[n.trig]} ${esc(TRIG[n.trig])}</div>`;
  const lst=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
  const lk=a=>a&&a.length?`<div class="links">${a.map(i=>`<button type="button" data-open="${i}">${P[i].ch!==n.ch?`<em>Ch.${P[i].ch}</em>`:''}${esc(P[i].label)}</button>`).join('')}</div>`:'<p class="src">Nothing tracked here.</p>';
- let h=`<dl class="facts"><dt>Play as</dt><dd>${esc(WHO[n.who]||'')}</dd>${d.g?`<dt>Given by</dt><dd>${esc(d.g)}</dd>`:''}${d.w?`<dt>Where</dt><dd>${esc(d.w)}</dd>`:''}</dl>`;
+ let h=`<dl class="facts"><dt>Play as</dt><dd>${esc(WHO[n.who]||'')}</dd>${d.g?`<dt>Given by</dt><dd>${esc(d.g)}</dd>`:''}${d.w?`<dt>Where</dt><dd>${esc(d.w)}${LOCQ(n.id,n.label)}</dd>`:''}</dl>`;
  h+=`<h4>How it starts</h4><p style="margin:0">${esc(d.t||'')}</p>`;
  if(d.s)h+=`<h4>What you do</h4>${lst(d.s)}`;
  if(d.r)h+=`<h4>Rewards and unlocks</h4>${lst(d.r)}`;
@@ -401,6 +401,8 @@ document.addEventListener('change',e=>{const x=e.target.dataset.x;if(!x)return;e
 
 // ---------- filters ----------
 const act=new Set();let q='';
+const MAPURL=document.body.dataset.mapurl||'https://dashers2208.github.io/GTA6_Guides/map/';
+function LOCQ(id,label){const p=(window.G.LOC||{})[id];if(!p)return '';const href=MAPURL+'?t='+encodeURIComponent(label)+'&p='+encodeURIComponent([p[0].replace(/[~|]/g,' '),p[1],p[2],p[3]].join('~'));return ` · <a href="${esc(href)}" target="_blank" rel="noopener" class="maplink">${p[3]==='area'?'Area on map':'On the map'} ↗</a>`}
 function hay(n){const d=D[n.id]||{};return (n.label+' '+(AKA[n.id]||'')+' '+(d.g||'')+' '+(d.w||'')+' '+(d.t||'')+' '+(d.s||[]).join(' ')+' '+(d.r||[]).join(' ')).toLowerCase()}
 function match(n){
  const d=D[n.id]||{},k=tierOf[n.lane];
