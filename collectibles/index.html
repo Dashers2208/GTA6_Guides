@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 collectibles guide</title>
+<meta name="claude:search" content="A Grand Theft Auto VI collectibles checklist with a drawn map of Leonida: all 125 Cocaine Flamingos, 34 Luxury Watches, 33 Underwater Discoveries and the 18 Collectible Card sets, with location notes, area pins, done ticks saved in the browser and progress toward 100% completion. Also known as a collectible tracker or 100% guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ea,#170d2b);--panel:light-dark(#fff,#22143d);--ink:light-dark(#1c1030,#f6ecff);--mute:light-dark(#6b5a7d,#b9a6d4);--line:light-dark(#ecdcd3,#3a2760);--pink:#ff2e7e;--teal:light-dark(#00898f,#27d3cf);--sun:#ffad3b;--track:light-dark(#f1e4dc,#2e1d50);--sea:light-dark(#cfeef0,#0f2f45);--land:light-dark(#fbe9cf,#2b1f4d);--land2:light-dark(#f3dcb8,#3a2a63)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .35em}
+.w{max-width:1280px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:linear-gradient(180deg,#2a0f4a 0%,#7a1a63 62%,#ff6a4d 100%);color:#fff;padding:28px 0 22px}
+.hero h1{font-size:clamp(30px,5vw,50px);max-width:24ch}
+.hero p{max-width:72ch;margin:.2em 0;color:#ffe3f0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tab{flex:1 1 160px;text-align:left;border:0;border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;min-height:64px}
+.tab b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif}
+.tab span{font-size:13.5px;color:#ffd7e8}
+.tab[aria-selected=true]{background:#fff;color:#2a0f4a}
+.tab[aria-selected=true] span{color:#7a1a63}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}
+.tab[aria-selected=true] .pbar{background:#f1e4dc}
+.pbar i{display:block;height:100%;background:var(--pink);width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:18px 0 30px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mapcard{position:sticky;top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:900px){.mapcard{position:static}}
+.mapbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line)}
+.mapbar .lbl{font-size:13px;color:var(--mute);margin-right:auto;font-weight:600}
+.zb{border:1.5px solid var(--line);background:var(--bg);border-radius:18px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;cursor:pointer}
+.zb[aria-pressed=true]{background:#2a0f4a;color:#fff;border-color:#2a0f4a}
+#map{display:block;width:100%;height:auto;background:var(--sea);touch-action:manipulation}
+#map .land{fill:var(--land);stroke:light-dark(#d9b98e,#5a4790);stroke-width:2}
+#map .lake{fill:var(--sea);stroke:light-dark(#d9b98e,#5a4790);stroke-width:1.5}
+#map .isl{fill:var(--land);stroke:light-dark(#d9b98e,#5a4790);stroke-width:1.2}
+#map .cty{fill:none;stroke:light-dark(#c9a57a,#6c58a8);stroke-width:2;stroke-dasharray:7 6}
+#map .cl{font:400 22px Anton,Impact,sans-serif;fill:light-dark(#b58c5c,#7f6bbd);letter-spacing:1px;text-anchor:middle;pointer-events:none}
+#map .nm text{font:700 11px Archivo,sans-serif;fill:light-dark(#9a7448,#9f8bd6);text-anchor:middle;pointer-events:none}#map .nm{display:none}#map.z-keys .nm{display:inline}
+#map .vc{fill:light-dark(#ffd8e6,#4a2a63);opacity:.7}
+.pin{cursor:pointer}
+.pin circle.dot{fill:var(--pink);stroke:#fff}
+.pin.done circle.dot{fill:var(--teal)}
+.pin.sel circle.dot{stroke:#2a0f4a;stroke-width:3.5}
+.pin text:not(.tip){fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin .hit{fill:transparent}
+.tip{font-family:Archivo,sans-serif;font-weight:700;text-anchor:middle;fill:light-dark(#1c1030,#fff);paint-order:stroke;stroke:light-dark(#fff,#170d2b);stroke-width:4px;pointer-events:none}
+.mapnote{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line)}
+.over{position:absolute;inset:auto 12px 50px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.listhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#q{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 16px;font:16px Archivo,sans-serif;background:var(--panel);color:var(--ink)}
+.tg{border:1.5px solid var(--line);background:var(--panel);border-radius:22px;min-height:44px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2a0f4a;color:#fff;border:0;border-radius:18px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;cursor:pointer}
+#sum{font-size:14px;color:var(--mute);margin:0 0 8px}
+.it{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 8px;margin-bottom:8px}
+.it.done{opacity:.62}
+.ck{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
+.ck svg{width:20px;height:20px;opacity:0}
+.it.done .ck{background:var(--teal);border-color:var(--teal);color:#fff}
+.it.done .ck svg{opacity:1}
+.it h3{margin:0;font-size:16px;line-height:1.3}
+.it h3 small{font-weight:600;color:var(--mute);font-size:13px;margin-left:4px}
+.it p{margin:2px 0 0;font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:13px}
+.ab{border:0;background:var(--track);border-radius:14px;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.who{font-weight:800;font-size:12px;border-radius:8px;padding:0 6px;color:#1c1030;background:var(--sun)}
+.who.L{background:#ffb3d0}
+.meta a{color:var(--teal);font-weight:600}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.set.full{border-color:var(--teal)}
+.set h3{margin:0;font-size:16px}
+.set .cnt{font-size:13px;color:var(--mute)}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+.stp output{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-weight:800}
+.set .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.set .bar i{display:block;height:100%;background:var(--teal)}
+.tips{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14.5px}
+.tips ul{margin:.3em 0 0;padding-left:18px}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:20px 0 40px}
+.foot a{color:var(--teal)}
+.reset{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:8px 0}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/">Quest guide</a><a href="../collectibles/" aria-current="page">Collectibles</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/">Weapon stats</a></nav>
+<style>.sitenav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#1a0a30;font:600 15px Archivo,system-ui,sans-serif}.sitenav a{color:#ffd7e8;text-decoration:none;min-height:32px;display:flex;align-items:center}.sitenav a:first-child{font:400 18px Anton,Impact,sans-serif;color:#fff;margin-right:auto}.sitenav a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff2e7e}</style>
+<header class="hero"><div class="w">
+<h1>Every collectible you need for 100%, pinned by area</h1>
+<p>Pick a collection, tap a pin to see what's in that area, and tick things off as you find them. Your ticks stay in this browser. Pins mark the area, not the exact spot; each entry links to a full interactive map for that.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<main class="w grid">
+<section class="mapcard" aria-label="Map of Leonida">
+<div class="mapbar"><span class="lbl" id="maplbl">Drawn map of Leonida</span>
+<button type="button" class="zb" data-z="all">Leonida</button><button type="button" class="zb" data-z="vc">Vice City</button><button type="button" class="zb" data-z="keys">Keys</button></div>
+<div style="position:relative">
+<svg id="map" viewBox="0 0 1000 1120" role="img" aria-label="Schematic map of Leonida with area pins">
+<g id="base">
+<path class="land" d="M60,55 L945,55 L962,200 L935,330 L952,470 L932,600 L948,700 L918,815 L800,872 L660,892 L540,875 L420,825 L320,760 L235,665 L178,565 L118,470 L72,380 L42,255 Z"/>
+<ellipse class="lake" cx="470" cy="415" rx="80" ry="52"/>
+<ellipse class="lake" cx="420" cy="205" rx="26" ry="16"/>
+<path class="cty" d="M42,300 C300,290 700,300 962,290"/>
+<path class="cty" d="M560,300 C540,420 560,520 690,560 C760,575 840,540 940,520"/>
+<path class="cty" d="M180,570 C320,600 520,600 690,560"/>
+<path class="cty" d="M700,860 C700,760 680,700 690,560"/>
+<rect class="vc" x="730" y="550" width="215" height="270" rx="30"/>
+<g class="isls">
+<ellipse class="isl" cx="22" cy="150" rx="18" ry="34"/><ellipse class="isl" cx="60" cy="505" rx="14" ry="20"/><ellipse class="isl" cx="88" cy="615" rx="16" ry="10"/>
+<ellipse class="isl" cx="982" cy="360" rx="10" ry="30"/><ellipse class="isl" cx="978" cy="582" rx="8" ry="22"/><ellipse class="isl" cx="984" cy="655" rx="9" ry="42"/>
+<ellipse class="isl" cx="956" cy="606" rx="9" ry="8"/><ellipse class="isl" cx="958" cy="628" rx="8" ry="7"/><ellipse class="isl" cx="952" cy="652" rx="8" ry="7"/>
+<ellipse class="isl" cx="960" cy="722" rx="14" ry="11"/><ellipse class="isl" cx="972" cy="758" rx="13" ry="16"/>
+<ellipse class="isl" cx="470" cy="905" rx="28" ry="13"/><ellipse class="isl" cx="600" cy="935" rx="26" ry="14"/><ellipse class="isl" cx="680" cy="900" rx="22" ry="12"/>
+<ellipse class="isl" cx="520" cy="985" rx="26" ry="12"/><ellipse class="isl" cx="430" cy="1000" rx="38" ry="15"/><ellipse class="isl" cx="340" cy="1035" rx="26" ry="11"/>
+<ellipse class="isl" cx="260" cy="1055" rx="24" ry="10"/><ellipse class="isl" cx="180" cy="1065" rx="28" ry="12"/><ellipse class="isl" cx="110" cy="1060" rx="22" ry="10"/>
+<ellipse class="isl" cx="650" cy="235" rx="22" ry="12"/>
+</g>
+<text class="cl" x="500" y="190">LUMMOX</text><text class="cl" x="250" y="370">KELLY</text><text class="cl" x="760" y="380">LEONARD</text>
+<text class="cl" x="650" y="700">VICE-DALE</text><text class="cl" x="470" y="780">MARIANA</text><g id="names" class="nm"><text x="430" y="1025">Key Lento</text><text x="520" y="1008">Corsair Key</text><text x="340" y="1058">Abismo Key</text><text x="260" y="1078">Permit Keys</text><text x="180" y="1090">Mile Zero</text><text x="110" y="1083">Riquezas Keys</text><text x="470" y="930">Bobcat Key</text><text x="600" y="961">Belpoint</text><text x="680" y="924">Capri</text><text x="560" y="868">Watson Bay</text></g>
+</g>
+<g id="pins"></g>
+<text class="tip" id="tip" x="0" y="0"></text>
+</svg>
+<div class="over" id="over" hidden></div>
+</div>
+<p class="mapnote">Drawn by this site and not to scale: Rockstar hasn't published a county map, so area positions are approximate. Pin size shows how many are in that area; teal means you've found them all.</p>
+</section>
+
+<section aria-label="Checklist">
+<div id="tipsbox"></div>
+<div class="listhead">
+<input id="q" type="search" placeholder="Search this collection…" aria-label="Search this collection">
+<button type="button" class="tg" id="hide" aria-pressed="false">Hide found</button>
+<span id="areachip"></span>
+</div>
+<p id="sum" aria-live="polite"></p>
+<div id="list"></div>
+<button type="button" class="reset" id="reset">Reset ticks for this collection</button>
+</section>
+</main>
+
+<footer class="foot w">
+<h2 style="color:var(--ink);font-size:26px">Where this comes from</h2>
+<p>Flamingo locations follow PowerPyx's numbered list of all 125; GTABoss maps the exact pins. Watch locations and owners follow Stealthy Gaming's list of all 34, with notes where GTABase disagrees. Underwater Discovery names follow PowerPyx, with locations from U7BUY's county checklist; GTABase maps all 33. Card sets and counts follow PowerPyx, which also explains where cards turn up. 100% requirements: any 100 of 125 flamingos, all 33 Underwater Discoveries, 15 of 18 card sets, and 70 of 79 Discovered Styles (watches and style magazines share that total). Pulled December 16, 2026.</p>
+<p><a href="https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/" target="_blank" rel="noopener">PowerPyx: flamingos</a> · <a href="https://www.gtaboss.gg/gta-6/collectibles/cocaine-flamingos" target="_blank" rel="noopener">GTABoss flamingo map</a> · <a href="https://stealthygaming.com/gta-6-luxury-watches/" target="_blank" rel="noopener">Stealthy Gaming: watches</a> · <a href="https://www.gtabase.com/gta-6/map/?feature=luxury-watch" target="_blank" rel="noopener">GTABase watch map</a> · <a href="https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/" target="_blank" rel="noopener">PowerPyx: underwater</a> · <a href="https://www.u7buy.com/blog/gta-6-underwater-discovery-locations/" target="_blank" rel="noopener">U7BUY: underwater</a> · <a href="https://www.gtabase.com/gta-6/map?feature=underwater" target="_blank" rel="noopener">GTABase underwater map</a> · <a href="https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/" target="_blank" rel="noopener">PowerPyx: card sets</a></p>
+</footer>
+
+<script src="coll.js?v=4d73fff6"></script>
+<script>
+{
+const {A,I,K}=window.C;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={
+ f:{name:'Cocaine Flamingos',total:125,need:100,goal:'100 of 125 for 100%',map:'https://www.gtaboss.gg/gta-6/collectibles/cocaine-flamingos',mapName:'GTABoss map',
+  tips:['Look for a pink lawn flamingo with a black-and-white beak, then shoot or smash it.','Breaking 50 unlocks the Inflatable Flamingo cheat. The cocaine inside sells to fences, but only the break counts.','The counter shows up under Progress › Collections › Exploration after your first one.']},
+ w:{name:'Luxury Watches',total:34,need:34,goal:'Count toward 70 of 79 Discovered Styles',map:'https://www.gtabase.com/gta-6/map/?feature=luxury-watch',mapName:'GTABase map',
+  tips:['18 are for Jason and 16 for Lucia; the badge shows who wears each one.','Several are bonus loot in robberies or jobs, so grab them while you are there.','Watches share the Discovered Styles total with style magazines: 70 of 79 for 100%.']},
+ u:{name:'Underwater Discoveries',total:33,need:33,goal:'All 33 for 100%',map:'https://www.gtabase.com/gta-6/map?feature=underwater',mapName:'GTABase map',
+  tips:['Swim close enough and it registers; there is nothing to pick up.','29 of the 33 are in the waters around the Keys. Burg Facilities sit under yellow platforms you can see from a boat.','These are separate from Kenton\'s treasure sets.']},
+ c:{name:'Collectible Cards',total:18,need:15,goal:'15 of 18 sets for 100%',map:'https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/',mapName:'PowerPyx set pages',
+  tips:['Cards are found, not bought: on shelves and walls indoors, in yellow phone boxes and on tool boxes outdoors.','Some buildings need a door broken open, which you can do after Yasmani\'s jewelry jobs in Chapter 3.','Finishing any 3 sets earns "Don\'t Touch My Deck". Spare cards sell at pawn shops.']}};
+const ZOOM={all:[0,0,1000,1120],vc:[705,535,300,300],keys:[60,830,660,290]};
+let st={cat:'f',done:{},cards:{},hide:false,zoom:'all'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('gta6-coll')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('gta6-coll',JSON.stringify(st))}catch(e){}};
+let q='',area='';
+const items=c=>I.filter(x=>x[1]===c);
+const found=c=>c==='c'?K.filter((k,i)=>(st.cards[i]||0)>=k[1]).length:items(c).filter(x=>st.done[x[0]]).length;
+const cardsFound=()=>K.reduce((s,k,i)=>s+Math.min(st.cards[i]||0,k[1]),0);
+function tabs(){
+ document.getElementById('tabs').innerHTML=Object.entries(CAT).map(([k,c])=>{const f=found(k);
+  return `<button type="button" role="tab" class="tab" data-c="${k}" aria-selected="${k===st.cat}"><b>${c.name}</b><span>${f} / ${c.total}${k==='c'?' sets':''} · ${esc(c.goal)}</span><div class="pbar"><i style="width:${Math.min(100,f/c.need*100)}%"></i></div></button>`}).join('');
+}
+const SVGNS='http://www.w3.org/2000/svg';
+function pins(){
+ const g=document.getElementById('pins');g.innerHTML='';
+ const over=document.getElementById('over');
+ if(st.cat==='c'){over.hidden=false;over.innerHTML='Card spots aren\'t pinned here: there are 480 of them, and guides list them set by set. <a href="https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">PowerPyx\'s card guide</a> links each set\'s exact spots. Use the counters to track how many you have.';return}
+ over.hidden=true;
+ const z=ZOOM[st.zoom],s=z[2]/1000;
+ const by={};items(st.cat).forEach(x=>{(by[x[4]]=by[x[4]]||[]).push(x)});
+ Object.entries(by).sort((a,b)=>b[1].length-a[1].length).forEach(([a,L])=>{
+  const [x,y]=A[a];const left=L.filter(i=>!st.done[i[0]]).length;const r=(12+Math.sqrt(L.length)*4)*s;
+  const p=document.createElementNS(SVGNS,'g');p.setAttribute('class','pin'+(left?'':' done')+(a===area?' sel':''));p.setAttribute('tabindex','0');p.setAttribute('role','button');
+  p.setAttribute('aria-label',`${a}: ${left} of ${L.length} left`);p.dataset.a=a;
+  p.innerHTML=`<circle class="hit" cx="${x}" cy="${y}" r="${Math.max(r,24*s)}"/><circle class="dot" cx="${x}" cy="${y}" r="${r}" style="stroke-width:${2.5*s}"/><text x="${x}" y="${y}" style="font-size:${r*1.05}px">${left||'✓'}</text>`+(st.zoom!=='all'?`<text class="tip" x="${x}" y="${y+r+13*s}" style="font-size:${13*s}px;stroke-width:${3.5*s}px">${esc(a.replace(/^Waters /,''))}</text>`:'');
+  g.appendChild(p);
+ });
+}
+function setZoom(z){st.zoom=z;const v=ZOOM[z];const m=document.getElementById('map');m.setAttribute('viewBox',v.join(' '));m.setAttribute('class','z-'+z);
+ document.querySelectorAll('.zb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));
+ pins();showTip(area);save()}
+function zoomFor(a){const [x,y]=A[a];const inV=(z)=>{const v=ZOOM[z];return x>=v[0]&&x<=v[0]+v[2]&&y>=v[1]&&y<=v[1]+v[3]};
+ if(st.zoom!=='all'&&inV(st.zoom))return;setZoom(inV('vc')?'vc':inV('keys')?'keys':'all')}
+function showTip(a){const t=document.getElementById('tip');if(!a){t.textContent='';return}const [x,y]=A[a];const v=ZOOM[st.zoom];
+ if(st.zoom!=='all'){t.textContent='';return}t.textContent=a;const s=v[2]/1000;t.style.fontSize=(22*s)+'px';t.style.strokeWidth=(5*s)+'px';t.setAttribute('x',Math.max(v[0]+a.length*6*s,Math.min(x,v[0]+v[2]-a.length*6*s)));t.setAttribute('y',y-30*s)}
+const CK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function list(){
+ const c=CAT[st.cat];
+ document.getElementById('tipsbox').innerHTML=`<div class="tips"><b>${c.name}</b><ul>${c.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
+ const ac=document.getElementById('areachip');ac.innerHTML=area?`<button type="button" class="chip" id="clr">${esc(area)} ✕</button>`:'';
+ const hideB=document.getElementById('hide');hideB.setAttribute('aria-pressed',st.hide);hideB.hidden=st.cat==='c';
+ document.getElementById('q').placeholder=`Search ${c.name.toLowerCase()}…`;
+ const L=document.getElementById('list'),S=document.getElementById('sum');
+ if(st.cat==='c'){
+  const sets=K.map((k,i)=>[k,i]).filter(([k])=>!q||k[0].toLowerCase().includes(q));
+  S.textContent=`${cardsFound()} of 480 cards · ${found('c')} of 18 sets complete (15 needed)`;
+  L.innerHTML=sets.map(([[n,t],i])=>{const v=Math.min(st.cards[i]||0,t);return `<div class="set${v>=t?' full':''}"><div><h3>${esc(n)}</h3><div class="cnt">${v>=t?'Complete':`${t-v} to go`} · ${t} cards</div></div>
+   <div class="stp"><button type="button" data-s="${i}" data-d="-1" aria-label="One fewer ${esc(n)} card">−</button><output aria-label="${esc(n)} cards found">${v}/${t}</output><button type="button" data-s="${i}" data-d="1" aria-label="One more ${esc(n)} card">+</button></div>
+   <div class="bar"><i style="width:${v/t*100}%"></i></div></div>`}).join('');
+  return}
+ let X=items(st.cat).filter(x=>(!area||x[4]===area)&&(!st.hide||!st.done[x[0]])&&(!q||(x[3]+' '+x[4]+' '+x[5]+' '+x[6]).toLowerCase().includes(q)));
+ const all=items(st.cat),f=found(st.cat);
+ S.textContent=`${f} of ${all.length} found · showing ${X.length}${area?' in '+area:''}`;
+ L.innerHTML=X.map(x=>{const d=!!st.done[x[0]];const cty=A[x[4]][2];
+  return `<article class="it${d?' done':''}"><button type="button" class="ck" data-id="${x[0]}" aria-pressed="${d}" aria-label="Mark ${esc(x[3])} ${d?'not found':'found'}">${CK}</button>
+  <div><h3>${st.cat==='f'?'#'+x[2]+' '+esc(x[4]):esc(x[3])}${st.cat!=='f'?` <small>#${x[2]}</small>`:''}</h3><p>${esc(x[5])}</p>
+  <div class="meta"><button type="button" class="ab" data-a="${esc(x[4])}">${esc(x[4])} · ${esc(cty)} County</button>${x[6]?`<span class="who ${x[6][0]}">${esc(x[6])}</span>`:''}<a href="${c.map}" target="_blank" rel="noopener">Exact spot: ${c.mapName} ↗</a></div></div></article>`}).join('')||'<p>Nothing matches.</p>';
+}
+function render(){tabs();pins();list()}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.cat=b.dataset.c;area='';q='';document.getElementById('q').value='';save();render()});
+document.getElementById('list').addEventListener('click',e=>{
+ const ck=e.target.closest('.ck');if(ck){const id=ck.dataset.id;if(st.done[id])delete st.done[id];else st.done[id]=1;save();render();const n=document.querySelector(`.ck[data-id="${id}"]`);if(n)n.focus();return}
+ const ab=e.target.closest('.ab');if(ab){area=ab.dataset.a;zoomFor(area);render();return}
+ const sb=e.target.closest('[data-s]');if(sb){const i=+sb.dataset.s,t=K[i][1];st.cards[i]=Math.max(0,Math.min(t,(st.cards[i]||0)+ +sb.dataset.d));save();tabs();list();const n=document.querySelector(`[data-s="${i}"][data-d="${sb.dataset.d}"]`);if(n)n.focus()}});
+document.getElementById('areachip').addEventListener('click',()=>{area='';showTip('');render()});
+document.getElementById('hide').addEventListener('click',()=>{st.hide=!st.hide;save();list()});
+let tq;document.getElementById('q').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{q=e.target.value.trim().toLowerCase();list()},120)});
+document.querySelectorAll('.zb').forEach(b=>b.addEventListener('click',()=>{setZoom(b.dataset.z);showTip(area)}));
+const pg=document.getElementById('pins');
+const pick=t=>{const p=t.closest('.pin');if(!p)return;area=area===p.dataset.a?'':p.dataset.a;showTip(area);render();document.getElementById('list').scrollIntoView({behavior:'smooth',block:'nearest'})};
+pg.addEventListener('click',e=>pick(e.target));
+pg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target)}});
+pg.addEventListener('mouseover',e=>{const p=e.target.closest('.pin');if(p)showTip(p.dataset.a)});
+pg.addEventListener('mouseout',()=>showTip(area));
+const rb=document.getElementById('reset');let armed=0;
+rb.addEventListener('click',()=>{if(!armed){armed=1;rb.textContent='Tap again to clear every tick in '+CAT[st.cat].name;setTimeout(()=>{armed=0;rb.textContent='Reset ticks for this collection'},4000);return}
+ armed=0;rb.textContent='Reset ticks for this collection';if(st.cat==='c')st.cards={};else items(st.cat).forEach(x=>delete st.done[x[0]]);save();render()});
+setZoom(st.zoom in ZOOM?st.zoom:'all');render();
+}
+</script>
+</body>
+</html>
