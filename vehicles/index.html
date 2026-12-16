@@ -35,6 +35,9 @@ button{font:inherit;color:inherit}
 <symbol id="i-atv" viewBox="0 0 64 32"><path d="M14 16h36l-4-6H22z" fill="currentColor"/><path d="M38 10l6-5" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="23" r="7" fill="var(--panel)" stroke="currentColor" stroke-width="3.5"/><circle cx="48" cy="23" r="7" fill="var(--panel)" stroke="currentColor" stroke-width="3.5"/></symbol>
 <symbol id="i-bicycle" viewBox="0 0 64 32"><circle cx="15" cy="21" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="49" cy="21" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 21l9-12h17l8 12M24 9l8 12h9M41 9l-2-4h-5M22 6h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-cart" viewBox="0 0 64 32"><path d="M12 6h34M14 6v12M44 6v12" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8 18h44l4 4H8z" fill="currentColor"/><circle cx="17" cy="24" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="3"/><circle cx="46" cy="24" r="5" fill="var(--panel)" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="i-plane" viewBox="0 0 64 32"><path d="M4 17l10-2 6-9h4l-2 9h14l6-6h4l-2 7 2 7h-4l-6-6H22l2 9h-4l-6-9-10-2z" fill="currentColor"/></symbol>
+<symbol id="i-jet" viewBox="0 0 64 32"><path d="M2 16c6-3 16-4 26-4l10-9h5l-5 9h12l5-5h4l-3 9 3 9h-4l-5-5H38l5 9h-5l-10-9C18 20 8 19 2 16z" fill="currentColor"/></symbol>
+<symbol id="i-heli" viewBox="0 0 64 32"><path d="M6 6h46" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M28 6v5" stroke="currentColor" stroke-width="3"/><path d="M16 15c0-3 3-5 8-5h10c6 0 10 4 10 9s-3 6-8 6H22c-4 0-6-4-6-10z" fill="currentColor"/><path d="M42 17h12l4-5h3l-2 9H44" fill="currentColor"/><path d="M20 29h22M24 25v4M38 25v4" stroke="currentColor" stroke-width="2.5"/></symbol>
 <symbol id="i-boat" viewBox="0 0 64 32"><path d="M2 17h60l-9 9H10z" fill="currentColor"/><path d="M18 17l4-8h16l6 8" fill="currentColor" opacity=".7"/><path d="M2 29c6-3 10 3 16 0s10 3 16 0 10 3 16 0 10 3 14 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
 
@@ -49,7 +52,7 @@ button{font:inherit;color:inherit}
 </style>
 <header class="hero"><div class="w">
 <h1>The Thrax is the fastest stock vehicle in Leonida</h1>
-<p>Stats are the in-game vehicle log's ratings out of 10, before any upgrades. 520 cars, motorcycles, ATVs, bicycles, golf carts and boats, including 265 unique variants: one-off versions of a model that you find in the world. Unique variants are hidden until you pick them in the Variant filter. Tap a column to sort.</p>
+<p>Stats are the in-game vehicle log's ratings out of 10, before any upgrades. 552 cars, motorcycles, ATVs, bicycles, golf carts, boats and aircraft, including 281 unique variants: one-off versions of a model that you find in the world. Unique variants are hidden until you pick them in the Variant filter. Tap a column to sort.</p>
 <div class="kf" id="kf"></div>
 </div></header>
 
@@ -69,7 +72,7 @@ button{font:inherit;color:inherit}
 @media(max-width:900px){.bar{position:static}}
 </style>
 <nav class="bar" aria-label="Filters"><div class="w">
-<input id="q" type="search" placeholder="Search 520 vehicles…" aria-label="Search vehicles">
+<input id="q" type="search" placeholder="Search 552 vehicles…" aria-label="Search vehicles">
 <label class="sel"><span>Variant</span><select id="fso"><option value="0">Standard</option><option value="1">Unique</option><option value="all">All</option></select></label>
 <label class="sel"><span>Type</span><select id="fg"></select></label>
 <label class="sel"><span>Class</span><select id="fcl"></select></label>
@@ -127,16 +130,16 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 </main>
 <footer class="foot w">
 <h2 style="color:var(--ink);font-size:26px">About the numbers</h2>
-<p>Stats and prices come from the MetaForge GTA 6 vehicle database (pulled December 16, 2026), which mirrors the in-game vehicle log. Spot-checked against Dexerto's tier lists (Pegassi Vitello 31.6/50, Pfister Comet S2 29.9) and GTABoss's counts (46 boats; 84 motorcycles, ATVs and bicycles combined). Boats, bicycles and some service vehicles have no stats in the vehicle log. Sell is what a buyer pays you; Register is the cost to add it to your garage, and "Not possible" means it can't be registered. Blank prices weren't listed. Unique variants (the game calls them Standout Vehicles) are grouped by the model they're based on, which can be approximate for models with several versions. The game's two minivans (Bravado Sojourn, Karin Vivanite) are listed under Cars as Minivans; the game files them as Vans. The Campers & RVs type (Osprey Journey, Willard Moocher, Willard Trotter and their variants) is split out of the game's Vans class. The ATVs type is this site's grouping: the game's Off-Road vehicles plus quads and dirt bikes, which the game files under Bikes. Within it, the Class column shows what each vehicle actually is (Buggy, Side-by-Side, Monster Truck, Swamp Buggy, Off-Road Truck, Classic 4x4, Quad or Dirt Bike) rather than the game's class; the side-by-side and dirt bike labels follow GTA.wiki and Dexerto. The Class column still shows the game's own class. The icons are drawn stand-ins, not the vehicles' real look.</p>
+<p>Stats and prices come from the MetaForge GTA 6 vehicle database (pulled December 16, 2026), which mirrors the in-game vehicle log. Spot-checked against Dexerto's tier lists (Pegassi Vitello 31.6/50, Pfister Comet S2 29.9) and GTABoss's counts (46 boats; 84 motorcycles, ATVs and bicycles combined). Boats, bicycles and some service vehicles have no stats in the vehicle log. Sell is what a buyer pays you; Register is the cost to add it to your garage, and "Not possible" means it can't be registered. Blank prices weren't listed. Unique variants (the game calls them Standout Vehicles) are grouped by the model they're based on, which can be approximate for models with several versions. The game's two minivans (Bravado Sojourn, Karin Vivanite) are listed under Cars as Minivans; the game files them as Vans. The Campers & RVs type (Osprey Journey, Willard Moocher, Willard Trotter and their variants) is split out of the game's Vans class. The ATVs type is this site's grouping: the game's Off-Road vehicles plus quads and dirt bikes, which the game files under Bikes. Within it, the Class column shows what each vehicle actually is (Buggy, Side-by-Side, Monster Truck, Swamp Buggy, Off-Road Truck, Classic 4x4, Quad or Dirt Bike) rather than the game's class; the side-by-side and dirt bike labels follow GTA.wiki and Dexerto. The Class column still shows the game's own class. Aircraft (16 models and 16 unique variants) have no ratings in the vehicle log and can't be registered, so their rows show No stats; the list follows GTABoss and the in-game Progress menu, with Jets, Planes, Seaplanes and Helicopters split using TheGamesWiki and Dexerto. The Decker Crake is filed with the planes in-game but is a light helicopter, so it's listed under Helicopters. The icons are drawn stand-ins, not the vehicles' real look.</p>
 <p><a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge vehicle database</a> · <a href="https://www.dexerto.com/wikis/gta-6/best-vehicles/" target="_blank" rel="noopener">Dexerto: best vehicles</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTABoss vehicles</a></p>
 </footer>
 
-<script src="veh.js?v=47a40e34"></script>
+<script src="veh.js?v=271d1632"></script>
 <script>
 {
-const COL={car:'#7b5cff',sports:'#ff2e7e',suv:'#14a5a1',pickup:'#14a5a1',buggy:'#e0711b',jeep:'#6b8f2e',van:'#8a6fb0',truck:'#8a6fb0',bike:'#ff2e7e',atv:'#e0711b',bicycle:'#0b7471',cart:'#6b8f2e',boat:'#1f7ad1'};
-const GROUPS=['Cars','SUVs, Pick-Ups, & 4x4s','ATVs','Motorcycles','Bicycles','Golf Carts','Boats','Utility Vehicles','Campers & RVs','Service'];
-const GI={Cars:'car','SUVs, Pick-Ups, & 4x4s':'suv',ATVs:'buggy',Motorcycles:'bike',Bicycles:'bicycle','Golf Carts':'cart',Boats:'boat','Utility Vehicles':'van','Campers & RVs':'van',Service:'truck'};
+const COL={car:'#7b5cff',sports:'#ff2e7e',suv:'#14a5a1',pickup:'#14a5a1',buggy:'#e0711b',jeep:'#6b8f2e',van:'#8a6fb0',truck:'#8a6fb0',bike:'#ff2e7e',atv:'#e0711b',bicycle:'#0b7471',cart:'#6b8f2e',jet:'#1f7ad1',plane:'#1f7ad1',heli:'#d63a3a',boat:'#1f7ad1'};
+const GROUPS=['Cars','SUVs, Pick-Ups, & 4x4s','ATVs','Motorcycles','Bicycles','Golf Carts','Boats','Aircraft','Utility Vehicles','Campers & RVs','Service'];
+const GI={Cars:'car','SUVs, Pick-Ups, & 4x4s':'suv',ATVs:'buggy',Motorcycles:'bike',Bicycles:'bicycle','Golf Carts':'cart',Boats:'boat',Aircraft:'plane','Utility Vehicles':'van','Campers & RVs':'van',Service:'truck'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=window.V.map(r=>{const [n,cl,g,t,so,base,sell,reg,s,a,h,o,x]=r;const has=s!=null;return {n,cl,g,t,so,base,sell,reg,s,a,h,o,x,tt:has?Math.round((s+a+h+o+x)*10)/10:null}});
 const money=v=>v==='NP'?'<span class="na">Not possible</span>':v==null?'<span class="na">–</span>':'$'+v.toLocaleString('en-US');
