@@ -155,7 +155,7 @@ const saveS=()=>{try{localStorage.setItem('gta6-veh',JSON.stringify({k:sortK,d:d
 
 const fg=document.getElementById('fg'),fso=document.getElementById('fso');
 fg.innerHTML='<option value="">All Types</option>'+GROUPS.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
-if(!GROUPS.includes(grp)){grp={'Off-road':'ATVs','SUVs and pickups':'SUVs, Pick-Ups, & 4x4s','SUVs, pickups and 4x4s':'SUVs, Pick-Ups, & 4x4s','Golf carts':'Golf Carts','Vans and trucks':'Utility Vehicles'}[grp]||'';cls=''}
+if(!GROUPS.includes(grp)){grp={'Off-road':'ATVs','SUVs and pickups':'SUVs, Pick-Ups, & 4x4s','SUVs, pickups and 4x4s':'SUVs, Pick-Ups, & 4x4s','Golf carts':'Golf Carts','Vans and trucks':'Utility Vehicles','Vans & Trucks':'Utility Vehicles'}[grp]||'';cls=''}
 fg.value=grp;fso.value=so;
 const fcl=document.getElementById('fcl');
 function classOpts(){const L=D.filter(d=>(!grp||d.g===grp)&&(so==='all'||String(d.so)===so));const c={};L.forEach(d=>c[d.cl]=(c[d.cl]||0)+1);const ks=Object.keys(c).sort();if(cls&&!c[cls])cls='';fcl.innerHTML='<option value="">All Classes</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=cls}
