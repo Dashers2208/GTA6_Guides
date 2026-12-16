@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:13px}
 .ab{border:0;background:var(--track);border-radius:14px;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
 .bd{font-weight:800;font-size:12px;border-radius:8px;padding:0 6px;color:#1c1030;background:var(--sun)}
-.bd.L{background:#ffb3d0}.bd.Night{background:#b9a6ff}.bd.Captive{background:#ffd27a}.bd.Mutated{background:#9be07a}
+.bd.L{background:#ffb3d0}.bd.wide{background:var(--track);color:var(--ink)}.bd.Variant,.bd.Unique{background:#ffb3d0}.bd.Costumed,.bd.Event,.bd.Rare{background:#c9e6ff}.bd.Cat,.bd.Dog{background:#e6dcff}.bd.Night{background:#b9a6ff}.bd.Captive{background:#ffd27a}.bd.Mutated{background:#9be07a}
 .set{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
 .set.full{border-color:var(--teal)}
 .set h3{margin:0;font-size:16px}.set .cnt{font-size:13px;color:var(--mute)}
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit}
 </main>
 
 <script src="../map/leaflet.js"></script>
-<script src="../map/data.js?v=ce4ec4e0"></script>
+<script src="../map/data.js?v=ed4525de"></script>
 <script>
 {
 const {P,I,K}=window.D;
@@ -131,7 +131,10 @@ const SRC={pp:'<a href="https://www.powerpyx.com/gta-6-all-cocaine-flamingo-loca
  gbu:'<a href="https://www.gtabase.com/gta-6/map?feature=underwater" target="_blank" rel="noopener">GTABase</a>',
  ppc:'<a href="https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/" target="_blank" rel="noopener">PowerPyx card guide</a>',
  kg:'<a href="https://www.keengamer.com/articles/guides/gta-6-all-birds-list-and-locations/" target="_blank" rel="noopener">KeenGamer</a>',
- tgw:'<a href="https://thegameswiki.com/gta6/wiki/birds" target="_blank" rel="noopener">TheGamesWiki</a>',
+ tgw:'<a href="https://thegameswiki.com/gta6/wiki/animals" target="_blank" rel="noopener">TheGamesWiki</a>',
+ ppm:'<a href="https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/" target="_blank" rel="noopener">PowerPyx</a>',
+ sgm:'<a href="https://stealthygaming.com/gta-6-magazine-locations/" target="_blank" rel="noopener">Stealthy Gaming</a>',
+ ppt:'<a href="https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/" target="_blank" rel="noopener">PowerPyx</a>',
  map:'<a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">gtadb.org</a>'};
 const CAT={
  f:{m:'coll',name:'Cocaine Flamingos',unit:'found',total:125,need:100,goal:'100 of 125 for 100%',
@@ -140,26 +143,30 @@ const CAT={
  w:{m:'coll',name:'Luxury Watches',unit:'found',total:34,need:34,goal:'Count toward 70 of 79 Styles',
   tips:['18 are for Jason and 16 for Lucia; the badge shows who wears each one.','Several are bonus loot in robberies or jobs, so grab them while you are there.','Watches share the Discovered Styles total with style magazines: 70 of 79 for 100%.'],
   foot:`Watch locations and owners follow ${SRC.sg}; where ${SRC.gbw} disagrees, the entry says so.`},
+ m:{m:'coll',name:'Magazines',unit:'found',total:72,need:72,goal:'Read 27 · scan 45 styles',groups:['Read','Jason','Lucia','Tattoo'],
+  tips:['Readable magazines, books and comics: pick them up and read them. 100% asks for 30, counting the 7 Book Swaps too.','Style magazines (Jason, Lucia, Tattoo) are scanned with the WAiNK app; the look then shows up at salons or tattoo studios.','Style magazines share the Discovered Styles total with watches: any 70 of 79 for 100%.'],
+  foot:`Readable magazines follow ${SRC.ppm}; style and tattoo magazine spots follow ${SRC.sgm}, which credits Beebom and notes no second outlet has confirmed every spot. Tattoo design names follow ${SRC.ppt}; five tattoo spots don't have a confirmed design name yet (Tower Tarot & High Priestess, Home Sweet Home, Wandering Cowboy & Cowgirl, Fairyland Forest Gnome and Graffiti Point are the names left).`},
  c:{m:'coll',name:'Card sets',unit:'complete',total:18,need:15,goal:'15 of 18 sets for 100%',
   tips:['Cards are found, not bought: on shelves and walls indoors, in yellow phone boxes and on tool boxes outdoors.','Some buildings need a door broken open, which you can do after Yasmani\'s jewelry jobs in Chapter 3.','Finishing any 3 sets earns "Don\'t Touch My Deck". Spare cards sell at pawn shops.'],
   foot:`Sets and counts follow the ${SRC.ppc}, which links each set's card spots.`},
- b:{m:'disc',name:'Birds',unit:'seen',total:60,need:60,goal:'60 species in the Animals log',
-  tips:['Study a bird with the camera or binoculars to log it; each species only needs to be studied once.','Owls come out at night. Parrots, macaws and the cockatoo live in captivity, mostly at the zoo.','Hunting birds and the special birds (the Dodo and three mutated birds) are logged in other groups, so they don\'t count toward the 60.'],
-  foot:`Species and habitats follow ${SRC.tgw}; the places to look follow ${SRC.kg}. Pins mark those places, not fixed spawns: birds move, so search the area around each pin.`},
+ b:{m:'disc',name:'Animals',unit:'logged',total:255,need:100,goal:'100 of 255 for 100%',groups:['Birds','Mammals','Reptiles & Amphibians','Aquatic','Fish','Hunting','Cats & Dogs','Other'],
+  tips:['Lock on to an animal and study it to log it; each species only needs to be logged once.','The Animals log has 255 entries in 8 groups; any 100 count toward 100%.','Night animals come out after dark. Captive ones live at the zoo, the Oceanarium or in homes. Fish are logged by catching them with the right lure.'],
+  foot:`Animal lists and habitats follow ${SRC.tgw} (birds, mammals, reptiles, aquatic, fish, hunting, cats, dogs and other animals); bird places also draw on ${SRC.kg}. Pins mark places to look, not fixed spawns: animals move, so search around each pin. Entries marked Widespread have no particular hot spot.`},
  u:{m:'disc',name:'Underwater',unit:'found',total:33,need:33,goal:'All 33 for 100%',
   tips:['Swim close enough and it registers; there is nothing to pick up.','29 of the 33 are in the waters around the Keys. Burg Facilities sit under yellow platforms you can see from a boat.','These are separate from Kenton\'s treasure sets.'],
   foot:`Names follow ${SRC.ppu}; locations follow ${SRC.u7}. ${SRC.gbu} maps the exact spots.`}};
-const GROUPS={b:'Birds (60)',h:'Hunting birds (5)',s:'Special birds (4)'};
-let st={mode:'coll',cat:'f',catD:'b',done:{},cards:{},hide:false,bg:'b'};
+const GL={Read:'Magazines, books & comics',Jason:"Jason's styles",Lucia:"Lucia's styles",Tattoo:'Tattoo magazines'};
+let st={mode:'coll',cat:'f',catD:'b',done:{},cards:{},hide:false,grp:{b:'Birds',m:'Read'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gta6-coll')||'{}'))}catch(e){}
 if(!CAT[st.cat]||CAT[st.cat].m!=='coll')st.cat='f';if(!CAT[st.catD]||CAT[st.catD].m!=='disc')st.catD='b';
 const hm=location.hash.slice(1);if(hm==='discoveries')st.mode='disc';else if(hm==='collectibles')st.mode='coll';else if(document.body.dataset.mode)st.mode=document.body.dataset.mode;
+if(!st.grp||typeof st.grp!=='object')st.grp={b:'Birds',m:'Read'};st.grp.b=st.grp.b||'Birds';st.grp.m=st.grp.m||'Read';delete st.bg;
 const save=()=>{try{localStorage.setItem('gta6-coll',JSON.stringify(st))}catch(e){}};
 let q='',area='',focus='';
 const cur=()=>st.mode==='coll'?st.cat:st.catD;
 const items=c=>I.filter(x=>x.c===c||(c==='b'&&(x.c==='b')));
-const inGroup=x=>x.c!=='b'||x.g===st.bg;
-const found=c=>c==='c'?K.filter((k,i)=>(st.cards[i]||0)>=k[1]).length:I.filter(x=>x.c===c&&(c!=='b'||x.g==='b')&&st.done[x.id]).length;
+const inGroup=x=>!CAT[x.c].groups||x.g===st.grp[x.c];
+const found=c=>c==='c'?K.filter((k,i)=>(st.cards[i]||0)>=k[1]).length:I.filter(x=>x.c===c&&st.done[x.id]).length;
 const where=x=>x.p||P[x.a];
 
 // map
@@ -183,8 +190,8 @@ function drawPins(){
  over.hidden=true;
  const groups={};
  if(c==='b'){
-  I.filter(x=>x.c==='b'&&x.g===st.bg).forEach(x=>x.pl.forEach(p=>{(groups[p]=groups[p]||[]).push(x)}));
- }else I.filter(x=>x.c===c).forEach(x=>{const k=x.p?'@'+(x.pn+' · '+x.a):x.a;(groups[k]=groups[k]||[]).push(x)});
+  I.filter(x=>x.c==='b'&&inGroup(x)).forEach(x=>x.pl.forEach(p=>{(groups[p]=groups[p]||[]).push(x)}));
+ }else I.filter(x=>x.c===c&&inGroup(x)).forEach(x=>{const k=x.p?'@'+(x.pn+' · '+x.a):x.a;(groups[k]=groups[k]||[]).push(x)});
  Object.entries(groups).forEach(([k,L0])=>{
   const exact=k.startsWith('@');const pos=exact?L0[0].p:P[k];
   const left=L0.filter(x=>!st.done[x.id]).length;
@@ -209,10 +216,11 @@ function list(){
  const c=cur(),C=CAT[c];
  document.getElementById('tipsbox').innerHTML=`<div class="tips"><b>${C.name}</b><ul>${C.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
  document.getElementById('foot').innerHTML=C.foot+` Base map: YANIS GTA VI Community Map v18 by the GTA mapping community, CC BY 4.0, from ${SRC.map}. It is a fan reconstruction drawn from trailers before launch, so some roads and buildings may differ from the game. Your ticks stay in this browser.`;
- document.getElementById('grp').innerHTML=c==='b'?Object.entries(GROUPS).map(([g,l])=>`<button type="button" class="tg" data-g="${g}" aria-pressed="${st.bg===g}">${l}</button>`).join(''):'';
+ document.getElementById('grp').innerHTML=C.groups?C.groups.map(g=>{const a=I.filter(x=>x.c===c&&x.g===g);return `<button type="button" class="tg" data-g="${esc(g)}" aria-pressed="${st.grp[c]===g}">${esc(GL[g]||g)} <small>${a.filter(x=>st.done[x.id]).length}/${a.length}</small></button>`}).join(''):'';
  document.getElementById('areachip').innerHTML=area?`<button type="button" class="chip" id="clr">${esc(area.replace(/^@/,'').split(' · ')[0])} ✕</button>`:'';
  const hb=document.getElementById('hide');hb.hidden=c==='c';hb.setAttribute('aria-pressed',st.hide);hb.textContent=c==='b'?'Hide seen':'Hide found';
  document.getElementById('q').placeholder=c==='b'?'Search species, habitat or place…':'Search…';
+ const gtot=C.groups?I.filter(x=>x.c===c&&inGroup(x)).length:0;
  const Lst=document.getElementById('list'),S=document.getElementById('sum');
  if(c==='c'){
   const sets=K.map((k,i)=>[k,i]).filter(([k])=>!q||k[0].toLowerCase().includes(q));
@@ -224,16 +232,16 @@ function list(){
  const f=all.filter(x=>st.done[x.id]).length;
  S.textContent=`${f} of ${all.length} ${C.unit} · showing ${X.length}${area?' at '+ar.split(' · ')[0]:''}`;
  Lst.innerHTML=X.map(x=>{const d=!!st.done[x.id];
-  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${x.c!=='b'?` <small>#${x.n}</small>`:''}`;
-  const chips=x.c==='b'?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):`<button type="button" class="ab" data-go="${x.id}">${x.p?'Near '+esc(x.pn):esc(x.a)}${x.cty?' · '+esc(x.cty):''}</button>`;
-  const badge=x.who?`<span class="bd ${x.who[0]}">${esc(x.who)}</span>`:x.note?`<span class="bd ${esc(x.note.split(' ')[0])}">${esc(x.note)}</span>`:'';
-  return `<article class="it${d?' done':''}${x.id===focus?' sel':''}"><button type="button" class="ck" data-id="${x.id}" aria-pressed="${d}" aria-label="Mark ${esc(x.t)} ${d?'not ':''}${C.unit}">${CK}</button><div><h3>${head}</h3><p>${esc(x.d)}</p><div class="meta">${chips}${badge}${x.c==='b'?`<button type="button" class="ab" data-show="${x.id}">Show on map</button>`:''}</div></div></article>`}).join('')||'<p>Nothing matches.</p>';
+  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${x.c!=='b'&&x.c!=='m'?` <small>#${x.n}</small>`:''}`;
+  const chips=x.c==='b'?(x.pl.length?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):'<span class="bd wide">Widespread</span>'):`<button type="button" class="ab" data-go="${x.id}">${x.p?'Near '+esc(x.pn):esc(x.a)}${x.cty?' · '+esc(x.cty):''}</button>`;
+  const badge=x.who?`<span class="bd ${x.who[0]}">${esc(x.who)}</span>`:x.kind&&x.c==='m'&&x.g!=='Read'?`<span class="bd">${esc(x.kind)}</span>`:x.note?`<span class="bd ${esc(x.note.split(' ')[0])}">${esc(x.note)}</span>`:'';
+  return `<article class="it${d?' done':''}${x.id===focus?' sel':''}"><button type="button" class="ck" data-id="${x.id}" aria-pressed="${d}" aria-label="Mark ${esc(x.t)} ${d?'not ':''}${C.unit}">${CK}</button><div><h3>${head}</h3><p>${esc(x.d)}</p><div class="meta">${chips}${badge}${x.c==='b'&&x.pl.length>1?`<button type="button" class="ab" data-show="${x.id}">Show all on map</button>`:''}</div></div></article>`}).join('')||'<p>Nothing matches.</p>';
 }
 function render(){tabs();drawPins();list()}
 function flyTo(pts){if(!pts.length)return;if(pts.length===1)map.flyTo(L_(pts[0]),Math.max(map.getZoom(),3.5),{duration:.6});else map.flyToBounds(L.latLngBounds(pts.map(L_)).pad(.3),{duration:.6,maxZoom:4})}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;if(st.mode==='coll')st.cat=b.dataset.c;else st.catD=b.dataset.c;area='';focus='';q='';document.getElementById('q').value='';save();render();map.flyToBounds(HOME,{duration:.5})});
 document.querySelector('.mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;area='';focus='';save();history.replaceState(null,'','#'+(st.mode==='coll'?'collectibles':'discoveries'));render();map.flyToBounds(HOME,{duration:.5})});
-document.getElementById('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.bg=b.dataset.g;area='';focus='';save();drawPins();list()});
+document.getElementById('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;st.grp[cur()]=b.dataset.g;area='';focus='';save();drawPins();list()});
 document.getElementById('list').addEventListener('click',e=>{
  const ck=e.target.closest('.ck');if(ck){const id=ck.dataset.id;if(st.done[id])delete st.done[id];else st.done[id]=1;save();tabs();drawPins();list();document.querySelector(`.ck[data-id="${CSS.escape(id)}"]`)?.focus();return}
  const go=e.target.closest('[data-go]');if(go){const x=I.find(i=>i.id===go.dataset.go);focus=x.id;drawPins();list();flyTo([where(x)]);const k=x.p?'@'+(x.pn+' · '+x.a):x.a;setTimeout(()=>markers[k]?.openPopup(),650);return}
