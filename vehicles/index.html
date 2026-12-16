@@ -72,6 +72,7 @@ button{font:inherit;color:inherit}
 <input id="q" type="search" placeholder="Search 520 vehicles…" aria-label="Search vehicles">
 <label class="sel"><span>Variant</span><select id="fso"><option value="0">Standard</option><option value="1">Unique</option><option value="all">All</option></select></label>
 <label class="sel"><span>Type</span><select id="fg"></select></label>
+<label class="sel"><span>Class</span><select id="fcl"></select></label>
 </div></nav>
 
 <style>
@@ -148,16 +149,19 @@ const fs=v=>v==null?null:v;
  document.getElementById('kf').innerHTML=rows.map(([v,t])=>`<div><b>${v}</b><span>Best ${esc(t)}</span></div>`).join('');}
 
 // state
-let sortK='t',dir=-1,so='0',q='',shown=120,grp='';
-try{const s=JSON.parse(localStorage.getItem('gta6-veh')||'{}');if(s.k){sortK=s.k;dir=s.d}if(s.so)so=s.so;if(typeof s.g==='string')grp=s.g}catch(e){}
-const saveS=()=>{try{localStorage.setItem('gta6-veh',JSON.stringify({k:sortK,d:dir,so,g:grp}))}catch(e){}};
+let sortK='t',dir=-1,so='0',q='',shown=120,grp='',cls='';
+try{const s=JSON.parse(localStorage.getItem('gta6-veh')||'{}');if(s.k){sortK=s.k;dir=s.d}if(s.so)so=s.so;if(typeof s.g==='string')grp=s.g;if(typeof s.c==='string')cls=s.c}catch(e){}
+const saveS=()=>{try{localStorage.setItem('gta6-veh',JSON.stringify({k:sortK,d:dir,so,g:grp,c:cls}))}catch(e){}};
 
 const fg=document.getElementById('fg'),fso=document.getElementById('fso');
 fg.innerHTML='<option value="">All types</option>'+GROUPS.map(g=>`<option value="${g}">${g}</option>`).join('');
 fg.value=grp;fso.value=so;
+const fcl=document.getElementById('fcl');
+function classOpts(){const L=D.filter(d=>(!grp||d.g===grp)&&(so==='all'||String(d.so)===so));const c={};L.forEach(d=>c[d.cl]=(c[d.cl]||0)+1);const ks=Object.keys(c).sort();if(cls&&!c[cls])cls='';fcl.innerHTML='<option value="">All classes</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=cls}
+classOpts();
 const KEY={n:d=>d.n.replace(/^'\d\d /,'').toLowerCase(),cl:d=>d.cl+d.n,s:d=>d.s,a:d=>d.a,h:d=>d.h,o:d=>d.o,x:d=>d.x,t:d=>d.tt,sell:d=>typeof d.sell==='number'?d.sell:null,reg:d=>typeof d.reg==='number'?d.reg:null};
 function list(){
- let L=D.filter(d=>(so==='all'||String(d.so)===so)&&(!grp||d.g===grp)&&(!q||(d.n+' '+d.cl+' '+d.g+' '+d.base).toLowerCase().includes(q)));
+ let L=D.filter(d=>(so==='all'||String(d.so)===so)&&(!grp||d.g===grp)&&(!cls||d.cl===cls)&&(!q||(d.n+' '+d.cl+' '+d.g+' '+d.base).toLowerCase().includes(q)));
  const f=KEY[sortK];
  L.sort((A,B)=>{const a=f(A),b=f(B);if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;return (a<b?-1:a>b?1:0)*dir});
  return L;
@@ -172,8 +176,9 @@ function render(){
  document.querySelectorAll('th button').forEach(b=>{if(b.dataset.k===sortK)b.setAttribute('aria-sort',dir<0?'descending':'ascending');else b.removeAttribute('aria-sort')});
 }
 document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sortK)dir=-dir;else{sortK=k;dir=(k==='n'||k==='cl')?1:-1}shown=120;saveS();render()});
-fg.addEventListener('change',()=>{grp=fg.value;shown=120;saveS();render()});
-fso.addEventListener('change',()=>{so=fso.value;shown=120;saveS();render()});
+fg.addEventListener('change',()=>{grp=fg.value;classOpts();shown=120;saveS();render()});
+fcl.addEventListener('change',()=>{cls=fcl.value;shown=120;saveS();render()});
+fso.addEventListener('change',()=>{so=fso.value;classOpts();shown=120;saveS();render()});
 let t;document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim().toLowerCase();shown=120;render()},120)});
 document.getElementById('more').addEventListener('click',()=>{shown+=120;render()});
 render();
