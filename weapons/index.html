@@ -144,8 +144,8 @@ try{const s=JSON.parse(localStorage.getItem('gta6-wep')||'{}');if(s.k){sortK=s.k
 const saveS=()=>{try{localStorage.setItem('gta6-wep',JSON.stringify({k:sortK,d:dir,so,g:grp,m:mk}))}catch(e){}};
 const fg=document.getElementById('fg'),fso=document.getElementById('fso'),fcl=document.getElementById('fcl');
 const inV=x=>so==='all'||String(x.so)===so;
-function typeOpts(){const c={};D.filter(inV).forEach(x=>c[x.c]=(c[x.c]||0)+1);if(grp&&!c[grp])grp='';fg.innerHTML='<option value="">All types</option>'+CATS.filter(k=>c[k]).map(k=>`<option value="${k}">${k} (${c[k]})</option>`).join('');fg.value=grp}
-function makerOpts(){const c={};D.filter(x=>inV(x)&&(!grp||x.c===grp)&&x.m).forEach(x=>c[x.m]=(c[x.m]||0)+1);const ks=Object.keys(c).sort();if(mk&&!c[mk])mk='';fcl.innerHTML='<option value="">All makers</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=mk}
+function typeOpts(){const c={};D.filter(inV).forEach(x=>c[x.c]=(c[x.c]||0)+1);if(grp&&!c[grp])grp='';fg.innerHTML='<option value="">All Types</option>'+CATS.filter(k=>c[k]).map(k=>`<option value="${k}">${k} (${c[k]})</option>`).join('');fg.value=grp}
+function makerOpts(){const c={};D.filter(x=>inV(x)&&(!grp||x.c===grp)&&x.m).forEach(x=>c[x.m]=(c[x.m]||0)+1);const ks=Object.keys(c).sort();if(mk&&!c[mk])mk='';fcl.innerHTML='<option value="">All Makers</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=mk}
 fso.value=so;typeOpts();makerOpts();
 const KEY={n:x=>x.n.toLowerCase(),d:x=>x.d,a:x=>x.a,h:x=>x.h,r:x=>x.r,t:x=>x.tt,p:x=>x.p,m:x=>x.m?x.m+x.n:null,real:x=>x.real?x.real.toLowerCase():null,att:x=>!x.att?null:x.att[0]==='n'?100+x.att[1].split('·').length:x.att[0]==='c'?10+x.att[1]:1,loc:x=>x.loc?x.loc.toLowerCase():null};
 function list(){
