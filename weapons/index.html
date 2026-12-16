@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 weapon stats</title>
+<meta name="claude:search" content="A sortable comparison table of Grand Theft Auto VI weapons: handguns, SMGs, assault rifles, tactical rifles, shotguns, sniper rifles, LMGs, launchers, throwables and melee, with Ammu-Nation damage, accuracy, handling and range ratings, prices, makers and the real firearms they're based on. Filter by type, maker, and standard or unique variants. Also known as a gun stats chart or weapon tier list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ea,#170d2b);--panel:light-dark(#fff,#22143d);--ink:light-dark(#1c1030,#f6ecff);--mute:light-dark(#6b5a7d,#b9a6d4);--line:light-dark(#ecdcd3,#3a2760);--pink:#ff2e7e;--teal:light-dark(#00898f,#27d3cf);--sun:#ffad3b;--track:light-dark(#f1e4dc,#2e1d50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .35em}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/">Quest guide</a><a href="../vehicles/">Vehicle stats</a><a href="../weapons/" aria-current="page">Weapon stats</a></nav>
+<style>.sitenav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#1a0a30;font:600 15px Archivo,system-ui,sans-serif}.sitenav a{color:#ffd7e8;text-decoration:none;min-height:32px;display:flex;align-items:center}.sitenav a:first-child{font:400 18px Anton,Impact,sans-serif;color:#fff;margin-right:auto}.sitenav a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff2e7e}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hg" viewBox="0 0 64 26"><path d="M14 4h40v8H30l-3 3h-5l-3 9h-9l3-12H14z" fill="currentColor"/><path d="M24 12v4h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-smg" viewBox="0 0 64 26"><path d="M8 5h46v3h6v4H40l-4 3h-4v9h-6l1-9H18l-4 7H6l4-9H8z" fill="currentColor"/></symbol>
+<symbol id="i-ar" viewBox="0 0 64 26"><path d="M2 8l10-2h40v2h10v3H40l-3 3-2 10h-5l1-10h-7l-3 6h-5l2-6H12L2 16z" fill="currentColor"/><path d="M24 3h12v3H24z" fill="currentColor"/></symbol>
+<symbol id="i-sg" viewBox="0 0 64 26"><path d="M2 9l14-2h46v5H22l-4 3H16L2 19z" fill="currentColor"/><path d="M24 13h18v4H24z" fill="currentColor"/></symbol>
+<symbol id="i-tr" viewBox="0 0 64 26"><path d="M2 9l12-2h48v3H34l-3 3-1 8h-5l1-8H14L2 17z" fill="currentColor"/><path d="M20 2h14v4H20z" fill="currentColor"/></symbol>
+<symbol id="i-sr" viewBox="0 0 64 26"><path d="M2 10l12-3h50v3H30l-3 3h-4l-4 1H14L2 17z" fill="currentColor"/><path d="M18 2h20v4H18z" fill="currentColor"/><path d="M34 13l4 11M40 13l-4 11" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-lmg" viewBox="0 0 64 26"><path d="M2 8l12-2h48v4H38l-4 3H14L2 16z" fill="currentColor"/><rect x="22" y="12" width="12" height="11" rx="2" fill="currentColor"/><path d="M48 10l4 12M48 10l-4 12" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-ln" viewBox="0 0 64 26"><rect x="4" y="5" width="56" height="9" rx="4" fill="currentColor"/><path d="M22 14h5v8h-5zM36 14h4v5h-4z" fill="currentColor"/></symbol>
+<symbol id="i-th" viewBox="0 0 64 26"><ellipse cx="32" cy="15" rx="9" ry="10" fill="currentColor"/><path d="M28 4h8v3h-8zM36 5l8-3" stroke="currentColor" stroke-width="2.5" fill="currentColor"/></symbol>
+<symbol id="i-ml" viewBox="0 0 64 26"><path d="M6 13l10-4h36l8 4-8 4H16z" fill="currentColor"/><path d="M4 7h4v12H4zM8 11h8v4H8z" fill="currentColor"/></symbol>
+</defs></svg>
+<style>
+.hero{background:linear-gradient(180deg,#2a0f4a 0%,#7a1a63 62%,#ff6a4d 100%);color:#fff;padding:30px 0 24px}
+.hero h1{font-size:clamp(32px,5.4vw,52px);max-width:22ch}
+.hero p{max-width:70ch;margin:.2em 0;color:#ffe3f0}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:20px}
+.kf div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px}
+.kf b{display:block;font:400 30px/1 Anton,Impact,sans-serif;color:#fff}
+.kf span{font-size:14px;color:#ffd7e8}
+</style><style>
+.bar{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}
+#q{flex:1 1 220px;min-height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 16px;font:16px Archivo,sans-serif;background:var(--bg);color:var(--ink)}
+.sel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.sel select{min-height:44px;border:1.5px solid var(--line);border-radius:22px;padding:0 36px 0 14px;font:600 16px Archivo,sans-serif;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff2e7e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);appearance:none;cursor:pointer}
+.seg button{border:0;background:none;min-height:38px;padding:0 13px;border-radius:19px;font-weight:600;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:#2a0f4a;color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;width:100%}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--bg);min-height:40px;padding:0 12px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chip svg{width:26px;height:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;font-weight:400}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<header class="hero"><div class="w">
+<h1>The SMS-01 has the best all-round stock stats</h1>
+<p>Stats are Ammu-Nation's ratings out of 10 for damage, accuracy, handling and range, before attachments. 210 guns, launchers, throwables and melee weapons, including 127 unique variants: one-off versions of a gun that you get from missions or find in the world. Unique variants are hidden until you pick them in the Variant filter. Tap a column to sort.</p>
+<div class="kf" id="kf"></div>
+</div></header>
+<nav class="bar" aria-label="Filters"><div class="w">
+<input id="q" type="search" placeholder="Search 210 weapons…" aria-label="Search weapons">
+<label class="sel"><span>Variant</span><select id="fso"><option value="0">Standard</option><option value="1">Unique</option><option value="all">All</option></select></label>
+<label class="sel"><span>Type</span><select id="fg"></select></label>
+<label class="sel"><span>Maker</span><select id="fcl"></select></label>
+</div></nav>
+<style>
+main{padding:14px 0 30px}
+#count{font-size:14px;color:var(--mute);margin:0 0 8px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1100px;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;font-weight:700;color:var(--mute);position:sticky;top:0;background:var(--panel);z-index:2}
+th button{border:0;background:none;padding:6px 0;cursor:pointer;font-weight:700;color:inherit;font-size:13px;min-height:36px}
+th button[aria-sort]::after{content:" ↓";color:var(--pink)}
+th button[aria-sort=ascending]::after{content:" ↑"}
+td.nm{position:sticky;left:0;background:var(--panel);z-index:1;min-width:250px;max-width:290px;white-space:normal}
+th.nm{left:0;z-index:3}
+.nmw{display:flex;gap:10px;align-items:center}
+.ic{flex:none;width:56px;height:34px;border-radius:7px;display:grid;place-items:center;background:var(--track);color:var(--c)}
+.ic svg{width:50px;height:20px}
+.nmw b{display:block;font-size:15px;line-height:1.2}
+.nmw small{display:block;color:var(--mute);font-size:13px;line-height:1.25}
+.so{display:inline-block;font-size:11.5px;font-weight:800;background:var(--sun);color:#1c1030;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:1px}
+td.st{min-width:96px}
+.sv{display:flex;align-items:center;gap:7px}
+.sv i{flex:1;height:7px;border-radius:4px;background:var(--track);position:relative;overflow:hidden;min-width:44px}
+.sv i::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--v)*10%);background:var(--c,#7b5cff);border-radius:4px}
+.sv b{font-variant-numeric:tabular-nums;font-weight:700;width:2.2em;text-align:right}
+td.tot b{font:400 20px Anton,Impact,sans-serif}
+td.money{font-variant-numeric:tabular-nums;text-align:right}
+th.r{text-align:right}
+.na{color:var(--mute);font-size:13px}
+tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
+#more{display:block;margin:14px auto 0;min-height:46px;padding:0 26px;border-radius:23px;border:0;background:#2a0f4a;color:#fff;font-weight:800;cursor:pointer}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:20px 0 40px}
+</style>
+<main class="w">
+<p id="count"></p>
+<div class="tw"><table>
+<thead><tr>
+<th class="nm" scope="col"><button type="button" data-k="n">Weapon</button></th>
+<th scope="col"><button type="button" data-k="d">Damage</button></th>
+<th scope="col"><button type="button" data-k="a">Accuracy</button></th>
+<th scope="col"><button type="button" data-k="h">Handling</button></th>
+<th scope="col"><button type="button" data-k="r">Range</button></th>
+<th scope="col"><button type="button" data-k="t" aria-sort="descending">Total /40</button></th>
+<th scope="col" class="r"><button type="button" data-k="p">Price</button></th>
+<th scope="col"><button type="button" data-k="m">Maker</button></th>
+<th scope="col"><button type="button" data-k="real">Based on</button></th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<button type="button" id="more">Show more</button>
+</main>
+<footer class="foot w">
+<h2 style="color:var(--ink);font-size:26px">About the numbers</h2>
+<p>Stats, prices, makers and real-world models come from the GamesFuze GTA 6 weapons wiki (pulled December 16, 2026), which lists 211 weapons; one row didn't come through. Spot-checked against Mobalytics' weapon list, which matches on every gun compared (FF-50 8.5 damage, 7 accuracy, 3.5 handling, 7.5 range at $3,975; SMS-01, FF-SR, M350, Kalinga .50, Akulus). Total /40 simply adds the four bars, so it favours long-range rifles; sort by a single stat to pick a gun for a job. Melee weapons and throwables have no stat bars in the game. Blank prices mean Ammu-Nation doesn't sell it: most unique variants are mission rewards or world pickups, and a few are sold at Ammu-Nation. "Based on" is the real firearm the design draws from. The icons are drawn stand-ins, not the weapons' real look.</p>
+<p><a href="https://gamesfuze.com/gta-6-wiki/weapons/" target="_blank" rel="noopener">GamesFuze weapons wiki</a> · <a href="https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-weapons-list" target="_blank" rel="noopener">Mobalytics weapons list</a></p>
+</footer>
+<script src="wep.js"></script>
+<script>
+{
+const CATS=['Handgun','SMG','Assault Rifle','Tactical Rifle','Shotgun','Sniper Rifle','LMG','Launcher','Throwable','Melee'];
+const IC={Handgun:'hg',SMG:'smg','Assault Rifle':'ar','Tactical Rifle':'tr',Shotgun:'sg','Sniper Rifle':'sr',LMG:'lmg',Launcher:'ln',Throwable:'th',Melee:'ml'};
+const COL={Handgun:'#7b5cff',SMG:'#ff2e7e','Assault Rifle':'#14a5a1','Tactical Rifle':'#0b7471',Shotgun:'#e0711b','Sniper Rifle':'#1f7ad1',LMG:'#8a6fb0',Launcher:'#d63a3a',Throwable:'#6b8f2e',Melee:'#8a6fb0'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=window.W.map(([n,c,so,base,d,a,h,r,p,m,real])=>({n,c,so,base,d,a,h,r,p,m,real,tt:d!=null?Math.round((d+a+h+r)*10)/10:null}));
+{const S=D.filter(x=>x.d!=null&&!x.so);const top=k=>S.reduce((m,x)=>x[k]>m[k]?x:m);
+ const ties=k=>{const v=top(k)[k];return S.filter(x=>x[k]===v).map(x=>x.n).join(' and ')};
+ const rows=[['d','damage'],['a','accuracy'],['h','handling'],['r','range']].map(([k,l])=>[top(k)[k],l+': '+ties(k)]);
+ const cheap=D.filter(x=>x.c==='Handgun'&&x.p&&!x.so).reduce((m,x)=>x.p<m.p?x:m);
+ rows.push(['$'+cheap.p,'cheapest gun: '+cheap.n]);
+ document.getElementById('kf').innerHTML=rows.map(([v,t],i)=>`<div><b>${v}</b><span>${i<4?'Best stock '+esc(t):esc(t[0].toUpperCase()+t.slice(1))}</span></div>`).join('');}
+let sortK='t',dir=-1,so='0',q='',shown=120,grp='',mk='';
+try{const s=JSON.parse(localStorage.getItem('gta6-wep')||'{}');if(s.k){sortK=s.k;dir=s.d}if(s.so)so=s.so;if(typeof s.g==='string')grp=s.g;if(typeof s.m==='string')mk=s.m}catch(e){}
+const saveS=()=>{try{localStorage.setItem('gta6-wep',JSON.stringify({k:sortK,d:dir,so,g:grp,m:mk}))}catch(e){}};
+const fg=document.getElementById('fg'),fso=document.getElementById('fso'),fcl=document.getElementById('fcl');
+const inV=x=>so==='all'||String(x.so)===so;
+function typeOpts(){const c={};D.filter(inV).forEach(x=>c[x.c]=(c[x.c]||0)+1);if(grp&&!c[grp])grp='';fg.innerHTML='<option value="">All types</option>'+CATS.filter(k=>c[k]).map(k=>`<option value="${k}">${k} (${c[k]})</option>`).join('');fg.value=grp}
+function makerOpts(){const c={};D.filter(x=>inV(x)&&(!grp||x.c===grp)&&x.m).forEach(x=>c[x.m]=(c[x.m]||0)+1);const ks=Object.keys(c).sort();if(mk&&!c[mk])mk='';fcl.innerHTML='<option value="">All makers</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=mk}
+fso.value=so;typeOpts();makerOpts();
+const KEY={n:x=>x.n.toLowerCase(),d:x=>x.d,a:x=>x.a,h:x=>x.h,r:x=>x.r,t:x=>x.tt,p:x=>x.p,m:x=>x.m?x.m+x.n:null,real:x=>x.real?x.real.toLowerCase():null};
+function list(){
+ const L=D.filter(x=>inV(x)&&(!grp||x.c===grp)&&(!mk||x.m===mk)&&(!q||(x.n+' '+x.c+' '+x.m+' '+x.real+' '+x.base).toLowerCase().includes(q)));
+ const f=KEY[sortK];
+ L.sort((A,B)=>{const a=f(A),b=f(B);if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return -1;return (a<b?-1:a>b?1:0)*dir});
+ return L;
+}
+const cell=(v,c)=>v==null?'<td class="st"><span class="na">–</span></td>':`<td class="st"><div class="sv" style="--v:${v};--c:${c}"><i></i><b>${v}</b></div></td>`;
+function render(){
+ const L=list();
+ document.getElementById('count').textContent=`${L.length} weapon${L.length===1?'':'s'}${L.length>shown?`, showing ${shown}`:''}`;
+ document.getElementById('tb').innerHTML=L.slice(0,shown).map(x=>{const col=COL[x.c];
+  return `<tr><td class="nm"><div class="nmw"><span class="ic" style="--c:${col}"><svg aria-hidden="true"><use href="#i-${IC[x.c]}"/></svg></span><div><b>${esc(x.n)}${x.so?'<span class="so">Unique</span>':''}</b><small>${esc(x.so&&x.base?'Variant of the '+x.base:x.c)}</small></div></div></td>${cell(x.d,col)}${cell(x.a,col)}${cell(x.h,col)}${cell(x.r,col)}<td class="tot">${x.tt==null?'<span class="na">No stats</span>':`<b>${x.tt}</b>`}</td><td class="money">${x.p?'$'+x.p.toLocaleString('en-US'):(x.d==null?'<span class="na">–</span>':'<span class="na">Not sold</span>')}</td><td>${x.m?esc(x.m):'<span class="na">–</span>'}</td><td style="white-space:normal;min-width:180px">${x.real?esc(x.real):'<span class="na">–</span>'}</td></tr>`}).join('');
+ const m=document.getElementById('more');m.style.display=L.length>shown?'block':'none';m.textContent=`Show ${Math.min(120,L.length-shown)} more`;
+ document.querySelectorAll('th button').forEach(b=>{if(b.dataset.k===sortK)b.setAttribute('aria-sort',dir<0?'descending':'ascending');else b.removeAttribute('aria-sort')});
+}
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sortK)dir=-dir;else{sortK=k;dir=['n','m','real'].includes(k)?1:-1}shown=120;saveS();render()});
+fso.addEventListener('change',()=>{so=fso.value;typeOpts();makerOpts();shown=120;saveS();render()});
+fg.addEventListener('change',()=>{grp=fg.value;makerOpts();shown=120;saveS();render()});
+fcl.addEventListener('change',()=>{mk=fcl.value;shown=120;saveS();render()});
+let t;document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{q=e.target.value.trim().toLowerCase();shown=120;render()},120)});
+document.getElementById('more').addEventListener('click',()=>{shown+=120;render()});
+render();
+}
+</script>
+</body>
+</html>
