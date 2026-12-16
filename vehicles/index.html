@@ -127,7 +127,7 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 </main>
 <footer class="foot w">
 <h2 style="color:var(--ink);font-size:26px">About the numbers</h2>
-<p>Stats and prices come from the MetaForge GTA 6 vehicle database (pulled December 16, 2026), which mirrors the in-game vehicle log. Spot-checked against Dexerto's tier lists (Pegassi Vitello 31.6/50, Pfister Comet S2 29.9) and GTABoss's counts (46 boats; 84 motorcycles, ATVs and bicycles combined). Boats, bicycles and some service vehicles have no stats in the vehicle log. Sell is what a buyer pays you; Register is the cost to add it to your garage, and "Not possible" means it can't be registered. Blank prices weren't listed. Unique variants (the game calls them Standout Vehicles) are grouped by the model they're based on, which can be approximate for models with several versions. The Off-road type is this site's grouping: the game's Off-Road vehicles plus quads (ATVs) and dirt bikes, which the game files under Bikes. Within it, the Class column shows what each vehicle actually is (buggy, side-by-side, monster truck, swamp buggy, off-road truck, classic 4x4, quad or dirt bike) rather than the game's class; the side-by-side and dirt bike labels follow GTA.wiki and Dexerto. The Class column still shows the game's own class. The icons are drawn stand-ins, not the vehicles' real look.</p>
+<p>Stats and prices come from the MetaForge GTA 6 vehicle database (pulled December 16, 2026), which mirrors the in-game vehicle log. Spot-checked against Dexerto's tier lists (Pegassi Vitello 31.6/50, Pfister Comet S2 29.9) and GTABoss's counts (46 boats; 84 motorcycles, ATVs and bicycles combined). Boats, bicycles and some service vehicles have no stats in the vehicle log. Sell is what a buyer pays you; Register is the cost to add it to your garage, and "Not possible" means it can't be registered. Blank prices weren't listed. Unique variants (the game calls them Standout Vehicles) are grouped by the model they're based on, which can be approximate for models with several versions. The ATVs type is this site's grouping: the game's Off-Road vehicles plus quads and dirt bikes, which the game files under Bikes. Within it, the Class column shows what each vehicle actually is (buggy, side-by-side, monster truck, swamp buggy, off-road truck, classic 4x4, quad or dirt bike) rather than the game's class; the side-by-side and dirt bike labels follow GTA.wiki and Dexerto. The Class column still shows the game's own class. The icons are drawn stand-ins, not the vehicles' real look.</p>
 <p><a href="https://metaforge.app/gta-6/database/vehicles" target="_blank" rel="noopener">MetaForge vehicle database</a> · <a href="https://www.dexerto.com/wikis/gta-6/best-vehicles/" target="_blank" rel="noopener">Dexerto: best vehicles</a> · <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener">GTABoss vehicles</a></p>
 </footer>
 
@@ -135,8 +135,8 @@ tr:hover td{background:light-dark(#fff8f3,#2a1a48)}
 <script>
 {
 const COL={car:'#7b5cff',sports:'#ff2e7e',suv:'#14a5a1',pickup:'#14a5a1',buggy:'#e0711b',jeep:'#6b8f2e',van:'#8a6fb0',truck:'#8a6fb0',bike:'#ff2e7e',atv:'#e0711b',bicycle:'#0b7471',cart:'#6b8f2e',boat:'#1f7ad1'};
-const GROUPS=['Cars','SUVs and pickups','Off-road','Motorcycles','Bicycles','Golf carts','Boats','Vans and trucks','Service'];
-const GI={Cars:'car','SUVs and pickups':'suv','Off-road':'buggy',Motorcycles:'bike',Bicycles:'bicycle','Golf carts':'cart',Boats:'boat','Vans and trucks':'van',Service:'truck'};
+const GROUPS=['Cars','SUVs, pickups and 4x4s','ATVs','Motorcycles','Bicycles','Golf carts','Boats','Vans and trucks','Service'];
+const GI={Cars:'car','SUVs, pickups and 4x4s':'suv',ATVs:'buggy',Motorcycles:'bike',Bicycles:'bicycle','Golf carts':'cart',Boats:'boat','Vans and trucks':'van',Service:'truck'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=window.V.map(r=>{const [n,cl,g,t,so,base,sell,reg,s,a,h,o,x]=r;const has=s!=null;return {n,cl,g,t,so,base,sell,reg,s,a,h,o,x,tt:has?Math.round((s+a+h+o+x)*10)/10:null}});
 const money=v=>v==='NP'?'<span class="na">Not possible</span>':v==null?'<span class="na">–</span>':'$'+v.toLocaleString('en-US');
@@ -155,6 +155,7 @@ const saveS=()=>{try{localStorage.setItem('gta6-veh',JSON.stringify({k:sortK,d:d
 
 const fg=document.getElementById('fg'),fso=document.getElementById('fso');
 fg.innerHTML='<option value="">All types</option>'+GROUPS.map(g=>`<option value="${g}">${g}</option>`).join('');
+if(!GROUPS.includes(grp)){grp={'Off-road':'ATVs','SUVs and pickups':'SUVs, pickups and 4x4s'}[grp]||'';cls=''}
 fg.value=grp;fso.value=so;
 const fcl=document.getElementById('fcl');
 function classOpts(){const L=D.filter(d=>(!grp||d.g===grp)&&(so==='all'||String(d.so)===so));const c={};L.forEach(d=>c[d.cl]=(c[d.cl]||0)+1);const ks=Object.keys(c).sort();if(cls&&!c[cls])cls='';fcl.innerHTML='<option value="">All classes</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join('');fcl.value=cls}
