@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Field Guide</title>
+<meta name="description" content="An interactive GTA 6 quest guide for every chapter and a sortable stats table for 520 vehicles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ea,#170d2b);--panel:light-dark(#fff,#22143d);--ink:light-dark(#1c1030,#f6ecff);--mute:light-dark(#6b5a7d,#b9a6d4);--line:light-dark(#ecdcd3,#3a2760)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
+.hero{min-height:52vh;display:flex;align-items:flex-end;background:linear-gradient(180deg,#1a0a30 0%,#5a1460 45%,#ff2e7e 78%,#ffad3b 100%);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;bottom:-22vh;width:60vh;height:60vh;margin-left:-30vh;border-radius:50%;background:radial-gradient(#ffe27a,#ff8a3d 60%,transparent 61%);opacity:.55}
+.w{max-width:1100px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+h1{font:400 clamp(44px,9vw,92px)/.95 Anton,Impact,sans-serif;margin:0 0 12px}
+.hero p{max-width:56ch;margin:0;color:#ffe3f0;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:-26px auto 40px;position:relative;z-index:2}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;color:inherit;text-decoration:none;box-shadow:0 10px 30px rgba(42,15,74,.12);border-top:6px solid var(--c);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h2{font:400 34px/1 Anton,Impact,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 14px;color:var(--mute)}
+.card ul{margin:0 0 16px;padding-left:18px}
+.go{font-weight:800;color:#ff2e7e}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:20px 0 40px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+<h1>GTA 6 Field Guide</h1>
+<p>Every quest, trigger and missable across all five chapters, and stock stats for 520 vehicles. Built for playing alongside the game.</p>
+</div></header>
+<main class="w cards">
+<a class="card" href="guide/" style="--c:#ff2e7e">
+<h2>Quest guide</h2>
+<p>Swimlane flows for the Prologue through Chapter 5.</p>
+<ul><li>91 story missions plus optional lines and side tasks</li><li>How each one starts, rewards, choices and what it unlocks</li><li>Missables checklist and progress ticks per chapter</li></ul>
+<span class="go">Open the quest guide →</span>
+</a>
+<a class="card" href="vehicles/" style="--c:#14a5a1">
+<h2>Vehicle stats</h2>
+<p>Sortable table of stock stats from the in-game vehicle log.</p>
+<ul><li>Cars, motorcycles, ATVs, bicycles, golf carts and boats</li><li>Speed, acceleration, handling, off-road, strength and prices</li><li>Filter by type and by standard or unique variants</li></ul>
+<span class="go">Open vehicle stats →</span>
+</a>
+</main>
+<footer class="w">Fan-made and unofficial; not affiliated with Rockstar Games. Compiled from community walkthroughs and databases, credited on each page. Your ticks and filters are saved in your own browser only.</footer>
+</body>
+</html>

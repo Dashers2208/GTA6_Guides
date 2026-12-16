@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 quest guide: every chapter</title>
+<meta name="claude:search" content="An interactive guide to every Grand Theft Auto VI quest across the Prologue and all five chapters: main missions, optional quest lines, side tasks, missables and endings, laid out as left-to-right swimlane flows per chapter. Click any mission for its trigger, character, location, steps, choices, rewards and what it unlocks, and tick off progress. Includes list and missables views. Vice City sunset colours; also known as a mission tree, quest map or walkthrough tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ea,#170d2b);--panel:light-dark(#ffffff,#22143d);--ink:light-dark(#1c1030,#f6ecff);--mute:light-dark(#6b5a7d,#b9a6d4);--pink:#ff2e7e;--teal:light-dark(#00898f,#27d3cf);--sun:#ffad3b;--line:light-dark(#e9d6cc,#3a2760);--edge:light-dark(#8a6fb0,#a58bd0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+.wrapc{max-width:1240px;margin:0 auto;padding:0 16px}
+a{color:var(--teal)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="../">GTA 6 Field Guide</a><a href="../guide/" aria-current="page">Quest guide</a><a href="../vehicles/">Vehicle stats</a></nav>
+<style>.sitenav{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:#1a0a30;font:600 15px Archivo,system-ui,sans-serif}.sitenav a{color:#ffd7e8;text-decoration:none;min-height:32px;display:flex;align-items:center}.sitenav a:first-child{font:400 18px Anton,Impact,sans-serif;color:#fff;margin-right:auto}.sitenav a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff2e7e}</style>
+
+
+<style>
+.hero{background:linear-gradient(180deg,#2a0f4a 0%,#7a1a63 60%,#ff6a4d 100%);color:#fff;padding:26px 0 22px}
+.hero h1{font-size:clamp(32px,5.2vw,50px)}
+.hero p{max-width:72ch;margin:.2em 0;color:#ffe3f0}
+.chs{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}
+.chs button{flex:none;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:22px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;font-size:15px}
+.chs button small{display:block;font-weight:400;font-size:12px;opacity:.85;line-height:1;margin-top:-2px}
+.chs button[aria-pressed=true]{background:#fff;color:#2a0f4a;border-color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:16px}
+.stats div{font-size:14px;color:#ffd7e8}
+.stats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;color:#fff;line-height:1}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0}
+.pnr{display:inline-block;margin-top:10px;background:rgba(0,0,0,.25);border-radius:14px;padding:3px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="wrapc">
+<div class="chs" id="chs" aria-label="Chapter"></div>
+<h1 id="htitle">GTA 6 quest guide</h1>
+<p id="hblurb"></p>
+<span class="pnr" id="hpnr"></span>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<style>
+.tools{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.tools .wrapc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px}
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:24px;padding:3px}
+.tabs button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{background:#2a0f4a;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);min-height:40px;padding:0 13px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{flex:1 1 200px;min-height:42px;border:1.5px solid var(--line);border-radius:21px;padding:0 16px;font:16px Archivo,sans-serif;background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.tools{position:static}}
+</style>
+<nav class="tools" aria-label="Guide controls"><div class="wrapc">
+<div class="tabs" role="tablist">
+<button role="tab" id="t-flow" aria-selected="true" data-v="flow">Flow</button>
+<button role="tab" id="t-list" aria-selected="false" data-v="list">List</button>
+<button role="tab" id="t-miss" aria-selected="false" data-v="miss">Missables</button>
+</div>
+<input id="q" type="search" placeholder="Search all chapters…" aria-label="Search">
+<div class="chips" id="chips">
+<button class="chip" data-f="main" aria-pressed="false">Main</button>
+<button class="chip" data-f="opt" aria-pressed="false">Optional</button>
+<button class="chip" data-f="side" aria-pressed="false">Side</button>
+<button class="chip" data-f="J" aria-pressed="false">Jason</button>
+<button class="chip" data-f="L" aria-pressed="false">Lucia</button>
+<button class="chip" data-f="ms" aria-pressed="false">Missable</button>
+<button class="chip" data-f="todo" aria-pressed="false">Not done</button>
+</div>
+</div></nav>
+
+<style>
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:16px 0 8px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c);border:2px solid var(--b,var(--c))}
+.key2{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:0 0 12px;align-items:center}
+.key2 svg{vertical-align:-3px;margin-right:4px}
+#hits{font-size:14px;margin:0 0 10px;color:var(--mute)}
+#hits button{border:1.5px solid var(--line);background:var(--panel);border-radius:16px;padding:3px 10px;margin:2px;cursor:pointer;font-size:14px;min-height:34px}
+#wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-height:78vh;overscroll-behavior:contain}
+#board{position:relative}
+.row{display:flex;border-bottom:1px solid var(--line)}
+.lab{position:sticky;left:0;z-index:4;width:150px;flex:none;padding:8px 10px;font-size:13px;font-weight:600;background:var(--panel);border-right:1px solid var(--line);display:flex;align-items:center}
+.tier{background:var(--t)}
+.tier .lab{background:var(--t);font:400 18px Anton,Impact,sans-serif;color:#fff;width:auto;min-width:150px;border:0;white-space:nowrap}
+.nd{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;text-align:left;padding:4px 8px 4px 6px;border-radius:7px;font-size:13px;line-height:1.2;font-weight:600;color:#fff;border:2px solid transparent;cursor:pointer;transition:opacity .15s,transform .15s}
+.nd:hover{transform:translateY(-1px)}
+.nd span{flex:1}
+.raul{background:#ff2e7e;border-color:#c4004f}.main{background:#7b5cff;border-color:#5236d8}.opt{background:#14a5a1;border-color:#0b7471}
+.ms{background:#ffad3b;border-color:#c26f00;color:#1c1030}.task{background:var(--panel);border-color:#9a88b3;color:var(--ink)}
+.dark{background:#2a0f4a;border-color:#ff2e7e}.gate{background:#ff2e7e;border-color:#2a0f4a;border-style:dashed;border-width:3px}
+.bd{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#2a0f4a;font:800 13px/1 Archivo,sans-serif;font-style:normal;display:grid;place-items:center;letter-spacing:-.3px}
+.task .bd,.ms .bd{background:#2a0f4a;color:#fff}.dark .bd{background:#ff2e7e;color:#fff}
+.tg{flex:none;opacity:.85;display:grid;place-items:center}
+.mm{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#ffad3b;border:2px solid #fff;color:#1c1030;font:800 11px/12px Archivo;text-align:center}
+.nd.done{opacity:.55}.nd.done .bd{background:#1db954;color:#fff}
+.nd.dim{opacity:.13}
+.nd.hit{box-shadow:0 0 0 4px var(--pink);animation:pulse 1s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,46,126,.25)}}
+#edges{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+#edges path{fill:none;stroke:var(--edge);stroke-width:1.7;stroke-linejoin:round}
+#edges path.k{stroke:#ff2e7e;stroke-width:2.4}
+#edges .d{stroke-dasharray:5 4}
+#edges circle{fill:var(--edge)}#edges circle.k{fill:#ff2e7e}
+.note{font-size:14px;color:var(--mute);margin:10px 0 28px}
+</style>
+<main>
+<section id="v-flow" class="wrapc">
+<div class="key">
+<span style="--c:#ff2e7e">Critical path</span>
+<span style="--c:#7b5cff">Other required story</span>
+<span style="--c:#14a5a1">Optional quests</span>
+<span style="--c:#ffad3b">Missable</span>
+<span style="--c:transparent;--b:#9a88b3">Task or step</span>
+<span style="--c:#2a0f4a;--b:#ff2e7e">Chapter start, end or point of no return</span>
+</div>
+<div class="key2" id="key2"></div>
+<div id="hits"></div>
+<div id="wrap"><div id="board"></div></div>
+<p class="note">Read left to right; columns are steps, not fixed times. Pink lines are the critical path. Dots mark branches and merges; small arcs mark lines that cross without connecting. A dashed line is an optional trigger. An amber dot on a box means something inside that mission can be missed. Links to other chapters appear in each mission's details. Badges show who gives the quest; they are stand-ins, not Rockstar's map icons.</p>
+</section>
+
+<style>
+#v-list,#v-miss{display:none}
+.lt{margin:26px 0 10px;padding-top:10px;border-top:3px solid var(--ink);font-size:28px}
+.ll{font:800 16px Archivo,sans-serif;margin:18px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.card{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;width:100%}
+.card .bd{background:var(--c);color:#fff}
+.card b{display:block;font-size:15px;line-height:1.25}
+.card small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.card.done{opacity:.55}.card.done .bd{background:#1db954}
+.mlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mlist li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:8px;padding:10px 12px}
+.mlist input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1db954}
+.mlist b{display:block}
+.mlist small{color:var(--mute);font-size:14px}
+.mlist button{border:0;background:none;color:var(--teal);font-weight:600;padding:0;cursor:pointer;font-size:14px;text-decoration:underline}
+</style>
+<section id="v-list" class="wrapc"></section>
+<section id="v-miss" class="wrapc">
+<h2 style="margin-top:22px;font-size:32px" id="mtitle">Do these before the point of no return</h2>
+<p style="color:var(--mute);max-width:70ch">There is no mission replay, so make a manual save first. Items inside a mission only count during that mission.</p>
+<ul class="mlist" id="mlist"></ul>
+<h3 style="margin-top:26px;font-size:24px">Safe to leave for later</h3>
+<ul class="mlist" id="safe"></ul>
+<div style="height:30px"></div>
+</section>
+</main>
+
+<style>
+#panel{position:fixed;z-index:50;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+#panel.open{transform:none}
+#ph{padding:16px 54px 12px 18px;color:#fff;background:var(--c,#2a0f4a)}
+#ph.lt2{color:#1c1030}
+#ph h2{font-size:28px;margin:4px 0 2px}
+#ph .tag{font-size:13px;font-weight:600;opacity:.9}
+#pb{overflow:auto;padding:14px 18px 30px;flex:1}
+#pb h4{font:800 13px Archivo,sans-serif;color:var(--mute);margin:16px 0 4px}
+#pb ul{margin:0;padding-left:18px}
+#pb li{margin:3px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0}
+.warn{background:light-dark(#fff1dc,#3b2a10);border-left:4px solid var(--sun);padding:8px 10px;border-radius:6px;margin-top:12px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:4px 12px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600}
+.links button em{font-style:normal;color:var(--pink);font-weight:800;margin-right:4px}
+#pclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:22px;cursor:pointer}
+.donebtn{margin-top:16px;width:100%;min-height:46px;border-radius:23px;border:0;background:#1db954;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.donebtn.on{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.src{font-size:13px;color:var(--mute)}
+@media(max-width:700px){#panel{top:auto;bottom:0;height:82vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(105%)}#panel.open{transform:none}}
+</style>
+<aside id="panel" aria-label="Mission details" aria-hidden="true">
+<div id="ph"></div>
+<button id="pclose" type="button" aria-label="Close details">×</button>
+<div id="pb"></div>
+</aside>
+
+<style>
+.srcs{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--mute)}
+.srcs ul{columns:2 300px;padding-left:18px}
+.srcs li{margin:3px 0;break-inside:avoid}
+</style>
+<footer class="srcs wrapc">
+<h2 style="color:var(--ink);font-size:28px">Sources and caveats</h2>
+<p>Built from walkthroughs published after the game came out on November 19, 2026. Where guides disagree (cash amounts, unlock order, counts), the details panel says so. Chapter 4's mid-chapter missions and the Chapter 5 endings are thinly covered; the endings summary comes from one fan guide and isn't official. Nothing here is from Rockstar. Your save's unlock order can differ, because many missions wait for a call or text.</p>
+<ul id="srcs"></ul>
+<p>Ticks are saved in this browser only.</p>
+</footer>
+
+<script src="d-common.js"></script>
+<script src="d-ch1.js"></script>
+<script src="d-ch2.js"></script>
+<script src="d-ch3.js"></script>
+<script src="d-ch4.js"></script>
+<script src="d-ch5.js"></script>
+<script>
+{
+const {CH,E,D,AKA,S}=window.G;
+const IC={
+ text:'<svg viewBox="0 0 12 16" width="11" height="14"><rect x="1.5" y="1" width="9" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12.2" r="1.1" fill="currentColor"/></svg>',
+ wait:'<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.2V8l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ marker:'<svg viewBox="0 0 14 16" width="12" height="14"><path d="M7 15s5-5.2 5-8.8A5 5 0 0 0 2 6.2C2 9.8 7 15 7 15z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="6.2" r="1.7" fill="currentColor"/></svg>',
+ auto:'<svg viewBox="0 0 16 16" width="14" height="14"><path d="M2 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ lock:'<svg viewBox="0 0 14 16" width="12" height="14"><rect x="1.5" y="7" width="11" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ free:'<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2"/></svg>'
+};
+const TRIG={text:'Call or text',wait:'Wait in-game days',marker:'Map marker or flyer',auto:'Starts right after',lock:'Gated by other missions',free:'Free roam, any time'};
+const WHO={J:'Jason only',L:'Lucia only',B:'Both',E:'Either',S:'Either, solo only'};
+const colorOf={raul:'#ff2e7e',main:'#7b5cff',opt:'#14a5a1',ms:'#ffad3b',task:'#9a88b3',gate:'#ff2e7e',dark:'#2a0f4a'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='gta6-ch3-guide-v1';
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+
+// index all nodes
+const P={},tierOf={},laneName={},chOf={};
+for(const ch of CH){
+ ch.tiers.forEach((t,i)=>t.lanes.forEach(l=>{tierOf[l[0]]=['main','opt','side'][i];laneName[l[0]]=l[1]}));
+ for(const n of ch.nodes){P[n[0]]={id:n[0],lane:n[1],col:n[2],label:n[3],cls:n[4],badge:n[5],trig:n[6],sub:n[7]||0,who:n[8],mm:n[9],ch:ch.id}}
+}
+const parents={},kids={};E.forEach(([a,b])=>{if(!P[a]||!P[b])return;(kids[a]||=[]).push(b);(parents[b]||=[]).push(a)});
+const chById=Object.fromEntries(CH.map(c=>[c.id,c]));
+let cur=null,chId='3';
+try{chId=localStorage.getItem(KEY+'-ch')||'3'}catch(e){}
+if(!chById[chId])chId='3';
+
+// ---------- board ----------
+const LW=150,CW=226,G=60,NW=CW-G,RH=76,TH=40,NH=58,R=5;
+const board=document.getElementById('board');
+function buildBoard(ch){
+ const ids=new Set(ch.nodes.map(n=>n[0]));
+ const cols=Math.max(...ch.nodes.map(n=>n[2]))+1,W=LW+cols*CW+G;
+ const laneY={};let y=0,rows='';
+ for(const t of ch.tiers){
+  rows+=`<div class="row tier" style="--t:${t.c};height:${TH}px;width:${W}px"><div class="lab">${esc(t.t)}</div></div>`;y+=TH+1;
+  for(const [id,name,sub=1] of t.lanes){laneY[id]=y;const h=RH*sub;rows+=`<div class="row" style="height:${h}px;width:${W}px"><div class="lab">${esc(name)}</div></div>`;y+=h+1}
+ }
+ const H=y,occ=new Set();
+ for(const id of ids){const n=P[id];n.x=LW+n.col*CW+G;n.y=laneY[n.lane]+n.sub*RH+(RH-NH)/2;n.cy=n.y+NH/2;n.xr=n.x+NW;n.crit=tierOf[n.lane]==='main'&&(n.cls==='raul'||n.cls==='gate'||n.cls==='dark');occ.add(n.lane+'|'+n.sub+'|'+n.col)}
+ const free=(n,c1,c2)=>{for(let c=c1;c<=c2;c++)if(occ.has(n.lane+'|'+n.sub+'|'+c))return false;return true};
+ const gapX=g=>LW+g*CW;
+ const R1=[],tracks={},bus=ch.bus&&ids.has(ch.bus)?P[ch.bus]:null;
+ const isK=(p,q)=>p.crit&&q.crit;
+ for(const [a,b,d] of E){
+  if(!ids.has(a)||!ids.has(b))continue;
+  const p=P[a],q=P[b];
+  if(bus&&b===bus.id){R1.push({g:'bus',d,pts:[[p.xr,p.cy],['BUS',p.cy]],src:a,k:tierOf[p.lane]==='main'&&!d,noArrow:1});continue}
+  if(p.lane===q.lane&&p.sub===q.sub){R1.push({g:a,d,pts:[[p.xr,p.cy],[q.x,q.cy]],src:a,k:isK(p,q)});continue}
+  const early=free(q,p.col+1,q.col-1)||!free(p,p.col+1,q.col-1);
+  const gap=early?p.col+1:q.col;
+  (tracks[gap]||=[]);if(!tracks[gap].includes(a))tracks[gap].push(a);
+  R1.push({g:a,d,gap,src:a,pts:[[p.xr,p.cy],['T',p.cy],['T',q.cy],[q.x,q.cy]],k:isK(p,q)});
+ }
+ let busX=0,feedY=[],busBot=0;
+ if(bus){
+  (tracks[bus.col]||=[]).push('bus');
+ }
+ const tx=(gap,grp)=>{const L=tracks[gap];return gapX(gap)+G*(L.indexOf(grp)+1)/(L.length+1)};
+ if(bus)busX=tx(bus.col,'bus');
+ for(const r of R1)r.pts=r.pts.map(([x,yy])=>[x==='BUS'?busX:x==='T'?tx(r.gap,r.g):x,yy]);
+ if(bus){
+  feedY=R1.filter(r=>r.g==='bus').map(r=>r.pts[0][1]);
+  const busTop=bus.cy;busBot=Math.max(...feedY);
+  if(busBot>busTop)R1.push({g:'bus',pts:[[busX,busBot],[busX,busTop]],noArrow:1,k:1});
+  R1.push({g:'bus',pts:[[busX,busTop],[bus.x,busTop]],k:1});
+ }
+ const V=[];
+ for(const r of R1)for(let i=1;i<r.pts.length;i++){const [x1,y1]=r.pts[i-1],[x2,y2]=r.pts[i];if(x1===x2&&y1!==y2)V.push({x:x1,a:Math.min(y1,y2),b:Math.max(y1,y2),g:r.g})}
+ const path=r=>{
+  let s=`M${r.pts[0][0]} ${r.pts[0][1]}`;
+  for(let i=1;i<r.pts.length;i++){
+   const [x1,y1]=r.pts[i-1],[x2,y2]=r.pts[i];
+   if(y1===y2&&x1!==x2){
+    const dir=Math.sign(x2-x1),lo=Math.min(x1,x2),hi=Math.max(x1,x2);
+    const hits=[...new Set(V.filter(v=>v.g!==r.g&&v.x>lo+R+1&&v.x<hi-R-1&&y1>v.a+.5&&y1<v.b-.5).map(v=>v.x))].sort((m,n)=>dir*(m-n));
+    for(const cx of hits)s+=` L${cx-dir*R} ${y1} A${R} ${R} 0 0 ${dir>0?1:0} ${cx+dir*R} ${y1}`;
+   }
+   s+=` L${x2} ${y2}`;
+  }
+  return `<path class="${r.d?'d ':''}${r.k?'k':''}" ${r.noArrow?'':`marker-end="url(#${r.k?'ak':'ah'})"`} d="${s}"/>`;
+ };
+ let dots='';const dot=(x,yy,k)=>dots+=`<circle cx="${x}" cy="${yy}" r="3.6" class="${k?'k':''}"/>`;
+ for(const gap in tracks)for(const grp of tracks[gap]){
+  if(grp==='bus')continue;
+  const rs=R1.filter(r=>r.g===grp&&r.gap==gap),sy=P[grp].cy,x=tx(gap,grp);
+  const ty=rs.map(r=>r.pts[2][1]);
+  const up=ty.filter(t=>t<sy),dn=ty.filter(t=>t>sy);
+  const farU=up.length?Math.min(...up):null,farD=dn.length?Math.max(...dn):null;
+  for(const t of ty)if(t!==farU&&t!==farD)dot(x,t,0);
+  const thru=R1.some(r=>r.src===grp&&r.gap!=gap&&r.pts.some((pt,i)=>i>0&&pt[1]===sy&&r.pts[i-1][1]===sy&&Math.min(pt[0],r.pts[i-1][0])<x&&Math.max(pt[0],r.pts[i-1][0])>x));
+  if(thru||(up.length&&dn.length))dot(x,sy,0);
+ }
+ if(bus)for(const fy of feedY)if(fy!==busBot||fy===bus.cy)dot(busX,fy,1);
+ const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}" stroke="none"/></marker>`;
+ let nodes='';
+ for(const id of ids){const n=P[id];
+  nodes+=`<button type="button" class="nd ${n.cls}" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px;width:${NW}px;height:${NH}px" title="${esc((AKA[n.id]?AKA[n.id]+' · ':'')+TRIG[n.trig])}"><i class="bd">${n.badge}</i><span>${esc(n.label)}</span><i class="tg">${IC[n.trig]}</i>${n.mm?'<i class="mm">!</i>':''}</button>`;
+ }
+ board.style.width=W+'px';board.style.height=H+'px';
+ board.innerHTML=rows+`<svg id="edges" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${mk('ah','#8a6fb0')}${mk('ak','#ff2e7e')}</defs>${R1.map(path).join('')}${dots}</svg>`+nodes;
+}
+document.getElementById('key2').innerHTML='How each one starts: '+Object.keys(TRIG).map(k=>`<span>${IC[k]}${TRIG[k]}</span>`).join('');
+
+// ---------- header and stats ----------
+function header(){
+ const ch=chById[chId];
+ document.getElementById('chs').innerHTML=CH.map(c=>`<button type="button" data-ch="${c.id}" aria-pressed="${c.id===chId}">${esc(c.name)}<small>${esc(c.title)}</small></button>`).join('');
+ {const box=document.getElementById('chs'),b=box.querySelector('[aria-pressed=true]');if(b)box.scrollLeft=b.offsetLeft-box.clientWidth/2+b.offsetWidth/2}
+ document.getElementById('htitle').textContent=`${ch.name}: ${ch.title}`;
+ document.getElementById('hblurb').textContent=ch.blurb;
+ document.getElementById('hpnr').textContent=`Point of no return: ${ch.pnr}`;
+ document.getElementById('mtitle').textContent=`Do these before ${ch.pnr}`;
+ stats();
+}
+function stats(){
+ const ch=chById[chId];
+ const c=ids=>ids.filter(i=>done.has(i)).length;
+ const opt=ch.nodes.filter(n=>tierOf[n[1]]==='opt'&&n[4]!=='task').map(n=>n[0]);
+ const m=c(ch.main),o=c(opt),x=ch.miss.filter(r=>done.has('x-'+r[0])).length;
+ const allMain=CH.flatMap(k=>k.main),am=c(allMain);
+ const blk=(n,t,a,b)=>`<div><b>${n}</b>${t}<div class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div></div>`;
+ document.getElementById('stats').innerHTML=blk(`${m}/${ch.main.length}`,'main missions here',m,ch.main.length)+blk(`${o}/${opt.length}`,'optional here',o,opt.length)+blk(`${x}/${ch.miss.length}`,'missables checked',x,ch.miss.length)+blk(`${am}/${allMain.length}`,'whole story',am,allMain.length);
+}
+
+// ---------- list and missables ----------
+function renderList(){
+ const ch=chById[chId];let h='';
+ for(const t of ch.tiers){
+  h+=`<h2 class="lt">${esc(t.t)}</h2>`;
+  for(const [lid,name] of t.lanes){
+   const ns=ch.nodes.map(n=>P[n[0]]).filter(n=>n.lane===lid).sort((a,b)=>a.col-b.col||a.sub-b.sub);
+   h+=`<div class="ll">${esc(name)}</div><div class="cards">`+ns.map(n=>`<button type="button" class="card${done.has(n.id)?' done':''}" data-id="${n.id}" style="--c:${colorOf[n.cls]}"><i class="bd">${n.badge}</i><div><b>${esc(n.label)}</b>${AKA[n.id]?`<small>Listed as ${esc(AKA[n.id])}</small>`:''}<small>${esc(WHO[n.who]||'')}${D[n.id]?.w?' · '+esc(D[n.id].w):''}</small><small>${esc(D[n.id]?.t||'')}</small></div></button>`).join('')+`</div>`;
+  }
+ }
+ document.getElementById('v-list').innerHTML=h;
+}
+function renderMiss(){
+ const ch=chById[chId];
+ const li=(r,pre)=>`<li><input type="checkbox" data-x="${pre}${r[0]}" ${done.has(pre+r[0])?'checked':''} aria-label="${esc(r[1])}"><div><b>${esc(r[1])}</b><small>${esc(r[2])} <button type="button" data-open="${r[0]}">Details</button></small></div></li>`;
+ document.getElementById('mlist').innerHTML=ch.miss.map(r=>li(r,'x-')).join('');
+ document.getElementById('safe').innerHTML=ch.safe.map(r=>li(r,'s-')).join('');
+}
+
+// ---------- panel ----------
+const panel=document.getElementById('panel'),ph=document.getElementById('ph'),pb=document.getElementById('pb');
+const flowOn=()=>document.getElementById('v-flow').style.display!=='none';
+function focusNode(id){
+ const n=P[id],el=board.querySelector(`[data-id="${id}"]`);if(!el)return;
+ board.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));el.classList.add('hit');
+ if(flowOn())document.getElementById('wrap').scrollTo({left:Math.max(0,n.x-LW-40),top:Math.max(0,n.y-120),behavior:'smooth'});
+}
+function open(id){
+ const n=P[id],d=D[id]||{};if(!n)return;
+ if(n.ch!==chId)setChapter(n.ch);
+ cur=id;
+ ph.style.setProperty('--c',n.cls==='task'?'#e8e0f3':colorOf[n.cls]);ph.className=(n.cls==='ms'||n.cls==='task')?'lt2':'';
+ const tierName={main:'Main story',opt:'Optional',side:'Side task'}[tierOf[n.lane]];
+ ph.innerHTML=`<div class="tag">${esc(chById[n.ch].name)} · ${tierName} · ${esc(laneName[n.lane])}</div><h2>${esc(n.label)}</h2>${AKA[id]?`<div class="tag">In your mission list: ${esc(AKA[id])}</div>`:''}<div class="tag">${IC[n.trig]} ${esc(TRIG[n.trig])}</div>`;
+ const lst=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ const lk=a=>a&&a.length?`<div class="links">${a.map(i=>`<button type="button" data-open="${i}">${P[i].ch!==n.ch?`<em>Ch.${P[i].ch}</em>`:''}${esc(P[i].label)}</button>`).join('')}</div>`:'<p class="src">Nothing tracked here.</p>';
+ let h=`<dl class="facts"><dt>Play as</dt><dd>${esc(WHO[n.who]||'')}</dd>${d.g?`<dt>Given by</dt><dd>${esc(d.g)}</dd>`:''}${d.w?`<dt>Where</dt><dd>${esc(d.w)}</dd>`:''}</dl>`;
+ h+=`<h4>How it starts</h4><p style="margin:0">${esc(d.t||'')}</p>`;
+ if(d.s)h+=`<h4>What you do</h4>${lst(d.s)}`;
+ if(d.r)h+=`<h4>Rewards and unlocks</h4>${lst(d.r)}`;
+ if(d.m)h+=`<div class="warn"><b>${/^Not missable/.test(d.m)?'Note':'Missable'}:</b> ${esc(d.m)}</div>`;
+ if(d.tip)h+=`<h4>Tip</h4><p style="margin:0">${esc(d.tip)}</p>`;
+ if(d.c)h+=`<details><summary>Choices and outcomes (spoilers)</summary>${lst(d.c)}</details>`;
+ if(d.x)h+=`<p class="src" style="margin-top:10px">Note: ${esc(d.x)}</p>`;
+ h+=`<h4>Unlocked by</h4>${lk(parents[id])}<h4>Leads to</h4>${lk(kids[id])}`;
+ h+=`<button type="button" class="donebtn${done.has(id)?' on':''}" id="dbtn">${done.has(id)?'Mark as not done':'Mark as done'}</button>`;
+ if(d.src)h+=`<h4>Sources</h4><p class="src">${d.src.filter(k=>S[k]).map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' · ')}</p>`;
+ pb.innerHTML=h;pb.scrollTop=0;
+ panel.classList.add('open');panel.setAttribute('aria-hidden','false');
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ focusNode(id);
+ document.getElementById('pclose').focus({preventScroll:true});
+}
+function close(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');board.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));history.replaceState(null,'',location.pathname+location.search);cur=null}
+document.getElementById('pclose').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-ch]');if(c){setChapter(c.dataset.ch);return}
+ const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
+ const n=e.target.closest('.nd,.card');if(n){open(n.dataset.id);return}
+ if(e.target.id==='dbtn'&&cur){done.has(cur)?done.delete(cur):done.add(cur);save();refresh();open(cur)}
+});
+document.addEventListener('change',e=>{const x=e.target.dataset.x;if(!x)return;e.target.checked?done.add(x):done.delete(x);save();stats()});
+
+// ---------- filters ----------
+const act=new Set();let q='';
+function hay(n){const d=D[n.id]||{};return (n.label+' '+(AKA[n.id]||'')+' '+(d.g||'')+' '+(d.w||'')+' '+(d.t||'')+' '+(d.s||[]).join(' ')+' '+(d.r||[]).join(' ')).toLowerCase()}
+function match(n){
+ const d=D[n.id]||{},k=tierOf[n.lane];
+ const tiersOn=['main','opt','side'].filter(t=>act.has(t));
+ if(tiersOn.length&&!tiersOn.includes(k))return false;
+ const chs=['J','L'].filter(t=>act.has(t));
+ if(chs.length&&!chs.some(c=>n.who===c||n.who==='B'||n.who==='E'||n.who==='S'))return false;
+ if(act.has('ms')&&!(n.cls==='ms'||n.mm||d.m&&!/^Not missable/.test(d.m)))return false;
+ if(act.has('todo')&&done.has(n.id))return false;
+ if(q&&!hay(n).includes(q))return false;
+ return true;
+}
+function refresh(){
+ for(const n of chById[chId].nodes.map(x=>P[x[0]])){
+  const el=board.querySelector(`[data-id="${n.id}"]`);if(!el)continue;
+  el.className=`nd ${n.cls}${done.has(n.id)?' done':''}${match(n)?'':' dim'}`+(cur===n.id?' hit':'');
+ }
+ renderList();
+ document.querySelectorAll('#v-list .card').forEach(c=>{if(!match(P[c.dataset.id]))c.style.display='none'});
+ const hits=document.getElementById('hits');
+ if(q){
+  const other=Object.values(P).filter(n=>n.ch!==chId&&hay(n).includes(q)).slice(0,12);
+  hits.innerHTML=other.length?'In other chapters: '+other.map(n=>`<button type="button" data-open="${n.id}">Ch.${n.ch} · ${esc(n.label)}</button>`).join(''):'';
+ }else hits.innerHTML='';
+ stats();
+}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;act.has(f)?act.delete(f):act.add(f);b.setAttribute('aria-pressed',act.has(f));refresh()});
+let qt;document.getElementById('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase();refresh();if(q){const f=chById[chId].nodes.map(x=>P[x[0]]).find(match);if(f&&flowOn())document.getElementById('wrap').scrollTo({left:Math.max(0,f.x-LW-40),top:Math.max(0,f.y-120),behavior:'smooth'})}},150)});
+
+// ---------- chapters and tabs ----------
+function setChapter(id){
+ chId=id;try{localStorage.setItem(KEY+'-ch',id)}catch(e){}
+ buildBoard(chById[id]);header();renderMiss();refresh();
+ document.getElementById('wrap').scrollTo({left:0,top:0});
+}
+function view(v){
+ for(const k of ['flow','list','miss']){document.getElementById('v-'+k).style.display=k===v?'block':'none';document.getElementById('t-'+k).setAttribute('aria-selected',k===v)}
+ try{localStorage.setItem(KEY+'-view',v)}catch(e){}
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+let v0='flow';try{v0=localStorage.getItem(KEY+'-view')||(innerWidth<700?'list':'flow')}catch(e){}
+
+document.getElementById('srcs').innerHTML=Object.values(S).map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+const h0=location.hash.slice(1);
+setChapter(P[h0]?P[h0].ch:chId);view(v0);
+if(P[h0])setTimeout(()=>open(h0),50);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h]&&h!==cur)open(h)});
+}
+</script>
+</body>
+</html>
