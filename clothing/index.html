@@ -116,7 +116,7 @@ button{font:inherit;color:inherit}
 <script src="../map/leaflet.js"></script>
 <script src="../map/labels.js?v=00169622"></script>
 <script src="../map/core.js?v=edb40917"></script>
-<script src="../map/data.js?v=2667914a"></script>
+<script src="../map/data.js?v=547c5009"></script>
 <script>
 {
 const {P,I,K,A,R:BR}=window.D;
@@ -195,6 +195,9 @@ const CAT={
  r:{m:'style',name:'Wardrobe',unit:'owned',total:968,need:968,goal:'816 pieces · counted by brand',sets:'BR',sum:true,over:`The wardrobe is counted by brand, not pinned. Switch to Clothing stores to see where each brand sells.`,
   tips:['Count pieces you have bought, brand by brand. The game has 816 pieces: 424 for Jason and 392 for Lucia. Brand lists add up to 968 because some pieces are sold by more than one brand.','Wardrobe tabs in game: Outfits, One Pieces, Tops, Bottoms, Footwear and Accessories (headwear, masks, eyewear, jewelry, watches).','Some pieces are rewards rather than stock, like Eris gear from the basketball challenges.'],
   foot:`Brand piece counts and price ranges follow ${SRC.mdc}'s clothing index.`},
+ n:{m:'style',name:'Found pieces',unit:'saved',total:2,need:2,goal:'Drops and one-offs no store sells',
+  tips:['Hats and glasses you pick up are temporary. Open any wardrobe straight away and answer YES to "Save found headwear?", or they vanish the next time you change clothes.','Saved finds live under Headwear › Found Headwear, which has 10 save slots. From there you can wear one or add it to your car trunk.','NPC outfits reroll when the area respawns, so save outside a hideout and reload until the piece you want turns up.'],
+  foot:`The fedora drop is from our own playthrough. Yard-sale details follow <a href="https://allthings.how/gta-6-cowboy-hat-location/" target="_blank" rel="noopener">AllThings.How</a>. Pins mark the area.`},
  b:{m:'disc',name:'Animals',unit:'logged',total:255,need:100,goal:'100 of 255 for 100%',groups:['Birds','Mammals','Reptiles & Amphibians','Aquatic','Fish','Hunting','Cats & Dogs','Other'],
   tips:['Lock on to an animal and study it to log it; each species only needs to be logged once.','The Animals log has 255 entries in 8 groups; any 100 count toward 100%.','Night animals come out after dark. Captive ones live at the zoo, the Oceanarium or in homes. Fish are logged by catching them with the right lure.'],
   foot:`Animal lists and habitats follow ${SRC.tgw} (birds, mammals, reptiles, aquatic, fish, hunting, cats, dogs and other animals); bird places also draw on ${SRC.kg}. Pins mark places to look, not fixed spawns: animals move, so search around each pin. Entries marked Widespread have no particular hot spot.`},
@@ -202,7 +205,7 @@ const CAT={
   tips:['Swim close enough and it registers; there is nothing to pick up.','29 of the 33 are in the waters around the Keys. Burg Facilities sit under yellow platforms you can see from a boat.','These are separate from Kenton\'s treasure sets.'],
   foot:`Names follow ${SRC.ppu}; locations follow ${SRC.u7}. ${SRC.gbu} maps the exact spots.`}};
 const GL={'No Flusher':'No Flusher tags',Peewees:'Peewees billboards',Read:'Magazines, books & comics',Jason:"Jason's styles",Lucia:"Lucia's styles",Tattoo:'Tattoo magazines'};
-const ORDER={coll:['c','k','t','h','o'],expl:['u','m','x','q','f','p','w'],disc:['b','y'],style:['s','r']};
+const ORDER={coll:['c','k','t','h','o'],expl:['u','m','x','q','f','p','w'],disc:['b','y'],style:['s','r','n']};
 let st={mode:'coll',cm:{coll:'c',expl:'u',disc:'b',style:'s'},done:{},cards:{},cnt:{},hide:false,grp:{b:'Birds',m:'Read',k:'Landmarks',s:'Casual & Street'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gta6-coll')||'{}'))}catch(e){}
 if(!st.cm)st.cm={};const DEF={coll:'c',expl:'u',disc:'b',style:'s'};for(const m in DEF)if(!CAT[st.cm[m]]||CAT[st.cm[m]].m!==m)st.cm[m]=(m==='coll'||m==='expl')&&CAT[st.cat]&&CAT[st.cat].m===m?st.cat:DEF[m];delete st.cat;delete st.catD;st.cnt=st.cnt||{};if(!DEF[st.mode])st.mode='coll';
@@ -281,8 +284,8 @@ function list(){
  const f=all.filter(x=>st.done[x.id]).length;
  S.textContent=`${f} of ${all.length} ${C.unit} · showing ${X.length}${area?' at '+ttlOf(area).split(' · ')[0]:''}`;
  Lst.innerHTML=X.map(x=>{const d=!!st.done[x.id];
-  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${!'bmsqy'.includes(x.c)?` <small>#${x.n}</small>`:''}`;
-  const chips=x.c==='b'?(x.pl.length?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):'<span class="bd wide">Widespread</span>'):x.a?`<button type="button" class="ab" data-go="${x.id}">${x.p?(x.c==='s'?'':'Near ')+esc(x.pn)+(x.c==='s'?' · '+esc(x.a):''):esc(x.a)}${x.cty?' · '+esc(x.cty):''}</button>`:'<span class="bd wide">Location not published</span>';
+  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${!'bmsqyn'.includes(x.c)?` <small>#${x.n}</small>`:''}`;
+  const chips=x.c==='b'?(x.pl.length?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):'<span class="bd wide">Widespread</span>'):x.a?`<button type="button" class="ab" data-go="${x.id}">${x.p?(x.c==='s'?'':'Near ')+esc(x.pn)+(x.c==='s'?' · '+esc(x.a):''):esc(x.pn?x.pn+' · '+x.a:x.a)}${x.cty?' · '+esc(x.cty):''}</button>`:'<span class="bd wide">Location not published</span>';
   const badge=x.c==='s'||x.c==='k'?'':x.who?`<span class="bd ${x.who[0]}">${esc(x.who)}</span>`:x.kind&&x.c==='m'&&x.g!=='Read'?`<span class="bd">${esc(x.kind)}</span>`:x.note?`<span class="bd ${esc(x.note.split(' ')[0])}">${esc(x.note)}</span>`:'';
   return `<article class="it${d?' done':''}${x.id===focus?' sel':''}"><button type="button" class="ck" data-id="${x.id}" aria-pressed="${d}" aria-label="Mark ${esc(x.t)} ${d?'not ':''}${C.unit}">${CK}</button><div><h3>${head}</h3><p>${esc(x.d)}</p><div class="meta">${chips}${badge}${x.c==='b'&&x.pl.length>1?`<button type="button" class="ab" data-show="${x.id}">Show all on map</button>`:''}</div></div></article>`}).join('')||'<p>Nothing matches.</p>';
 }
