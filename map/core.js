@@ -2,15 +2,15 @@
 (function(){
 const L_=x=>[-(16384-x[1])/32,(x[0]+16384)/32];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ATTR='Map: YANIS v18, CC BY 4.0, <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">gtadb.org</a>';
+const ATTR='Base map adapted from YANIS v18, CC BY 4.0, <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener">gtadb.org</a>';
 const HOME=[L_([-9000,-7800]),L_([3200,9200])];
 const CSS=`
 .lbl{white-space:nowrap;pointer-events:none;font-family:Archivo,system-ui,sans-serif;color:#1c1030;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;transform:translate(-50%,-50%);line-height:1.1}
-.lbl.l0{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:1px;color:#5b2a7a;opacity:.85}
-.lbl.l1{font-weight:800;font-size:14px;color:#2a0f4a}
-.lbl.l2{font-weight:700;font-size:12.5px;color:#3c2557}
-.lbl.l3{font-size:11.5px;font-weight:600;color:#1c1030}
-.lbl.l3::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#7a1a63;margin-right:3px;vertical-align:1px}
+.lbl.l0{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:1px;color:#fff;text-transform:uppercase;text-shadow:-1.5px -1.5px 0 #10131c,1.5px -1.5px 0 #10131c,-1.5px 1.5px 0 #10131c,1.5px 1.5px 0 #10131c,0 0 4px #10131c,0 2px 6px rgba(0,0,0,.45)}
+.lbl.l1{font:400 16px/1 Anton,Impact,sans-serif;letter-spacing:.6px;color:#fff;text-transform:uppercase;text-shadow:-1px -1px 0 #10131c,1px -1px 0 #10131c,-1px 1px 0 #10131c,1px 1px 0 #10131c,0 0 3px #10131c}
+.lbl.l2{font-weight:800;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;color:#26334d}
+.lbl.l3{font-size:11px;font-weight:600;color:#2d3142}
+.lbl.l3::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#e0457b;margin-right:3px;vertical-align:1px}
 .gm-ctl{background:#fff;color:#1c1030;border-radius:10px;box-shadow:0 1px 5px rgba(0,0,0,.35);font:14px/1.35 Archivo,system-ui,sans-serif}
 .gm-btns{display:flex;flex-direction:column}
 .gm-btns button{border:0;background:#fff;min-height:40px;padding:0 12px;font:700 13.5px Archivo,system-ui,sans-serif;cursor:pointer;text-align:left;color:#1c1030;border-radius:10px}
@@ -27,29 +27,24 @@ const CSS=`
 `;
 let styled=false;
 function style(){if(styled)return;styled=true;const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
-const LEGEND=`<h4>Roads and rail</h4><ul>
-<li><i class="ln" style="--c:#f3efa8"></i>Highway</li><li><i class="ln" style="--c:#fff"></i>Road</li>
-<li><i class="ln" style="--c:#e2e4e1"></i>Alley</li><li><i class="ln" style="--c:#c89665"></i>Footpath</li>
-<li><i class="ln" style="--c:#ad914f"></i>Dirt road</li><li><i class="ln" style="--c:#872284"></i>Railway</li>
-<li><i class="ln" style="--c:#c7399b"></i>Metrorail</li><li><i class="ln" style="--c:#cf78a3"></i>Metromover</li>
-<li><i class="ln" style="--c:#c0504d"></i>Not yet confirmed</li><li><i class="dash"></i>County border</li></ul>
-<h4>Land</h4><ul>
-<li><i style="--c:#d5dad6"></i>Urban</li><li><i style="--c:#eee393"></i>Industrial</li>
-<li><i style="--c:#a8cf7e"></i>Park</li><li><i style="--c:#f2e483"></i>Beach, sand</li>
-<li><i style="--c:#87ca9e"></i>Wetlands</li><li><i style="--c:repeating-linear-gradient(0deg,#9cc46a 0 2px,#295443 2px 3px)"></i>Farm fields</li>
-<li><i style="--c:#9fb3cc"></i>Building you can enter</li><li><i style="--c:#bbb"></i>Other building</li></ul>
-<h4>Labels on the base map</h4>
-<p>Plain = in-game name; (brackets) = real-world name; "quotes" = community nickname; red fill = guessed. White camera marks show where trailer shots were taken. The dotted names that appear as you zoom in come from the community's list of in-game places.</p>
-<p>Base map: YANIS GTA VI Community Map v18, CC BY 4.0, via gtadb.org. A fan reconstruction drawn before launch, so some details may differ from the game.</p>`;
+const LEGEND=`<h4>Roads</h4><ul>
+<li><i class="ln" style="--c:#f7e7a9"></i>Highway</li><li><i class="ln" style="--c:#fff"></i>Road</li><li><i class="ln" style="--c:#d9c596"></i>Dirt road</li></ul>
+<h4>Land and water</h4><ul>
+<li><i style="--c:#e4e4e7"></i>Town</li><li><i style="--c:#9cb2de"></i>Building</li>
+<li><i style="--c:#56b577"></i>Park, woods</li><li><i style="--c:#7fcd92"></i>Countryside</li>
+<li><i style="--c:#5fc39f"></i>Wetlands</li><li><i style="--c:#a9bb5d"></i>Farmland</li>
+<li><i style="--c:#f1d690"></i>Beach, sand</li><li><i style="--c:linear-gradient(90deg,#1fb2db,#62d5ec)"></i>Water, deep to shallow</li></ul>
+<p>Colours follow the in-game pause map. Place names are drawn on top and grow more detailed as you zoom in.</p>
+<p>Base map: adapted from the YANIS GTA VI Community Map v18 (CC BY 4.0, via gtadb.org), with its labels removed and colours changed. A fan reconstruction, so some details may differ from the game.</p>`;
 function make(id,o={}){
  style();
  const img=o.img;const maxZ=img?4.5:6;
  const map=L.map(id,{crs:L.CRS.Simple,minZoom:0,maxZoom:maxZ,zoomSnap:.25,zoomDelta:.5,maxBounds:[L_([-11500,-10500]),L_([4800,11500])],maxBoundsViscosity:.8});
  (img?L.imageOverlay(img,[L_([-10240,-9216]),L_([3840,10240])],{attribution:ATTR})
-     :L.tileLayer((o.base||'')+'map/tiles/{z}/{z},{y},{x}.jpg',{tileSize:256,minZoom:0,maxZoom:6,maxNativeZoom:5,noWrap:true,attribution:ATTR})).addTo(map);
+     :L.tileLayer((o.base||'')+'map/tiles/{z}/{z},{y},{x}.jpg?v=ig1',{tileSize:256,minZoom:0,maxZoom:6,maxNativeZoom:5,noWrap:true,attribution:ATTR})).addTo(map);
  map.attributionControl.setPrefix(false);
  map.createPane('mask');map.getPane('mask').style.zIndex=250;
- L.rectangle([L_([3900,-16384]),L_([16384,16384])],{pane:'mask',stroke:false,fillColor:'#2c67a4',fillOpacity:1,interactive:false}).addTo(map);
+ L.rectangle([L_([3900,-16384]),L_([16384,16384])],{pane:'mask',stroke:false,fillColor:'#1fb2db',fillOpacity:1,interactive:false}).addTo(map);
  map.createPane('labels');const lp=map.getPane('labels');lp.style.zIndex=450;lp.style.pointerEvents='none';
  map.fitBounds(HOME);
  // labels

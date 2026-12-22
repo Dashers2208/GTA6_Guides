@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:0;max-width:1600px;margin:0 auto}
-#map{height:calc(100vh - 150px);min-height:460px;position:sticky;top:0;background:#2c67a4}
+#map{height:calc(100vh - 150px);min-height:460px;position:sticky;top:0;background:#1fb2db}
 @media(max-width:600px){.mapnote{display:none}}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}#map{position:relative;height:58vh;min-height:340px}}
 .leaflet-container{font:14px/1.4 Archivo,system-ui,sans-serif}
@@ -115,7 +115,7 @@ button{font:inherit;color:inherit}
 
 <script src="../map/leaflet.js"></script>
 <script src="../map/labels.js?v=00169622"></script>
-<script src="../map/core.js?v=edb40917"></script>
+<script src="../map/core.js?v=50de88d3"></script>
 <script src="../map/data.js?v=547c5009"></script>
 <script>
 {
@@ -265,7 +265,7 @@ function tabs(){
 function list(){
  const c=cur(),C=CAT[c];
  document.getElementById('tipsbox').innerHTML=`<div class="tips"><b>${C.name}</b><ul>${C.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
- document.getElementById('foot').innerHTML=C.foot+` Base map: YANIS GTA VI Community Map v18 by the GTA mapping community, CC BY 4.0, from ${SRC.map}. It is a fan reconstruction drawn from trailers before launch, so some roads and buildings may differ from the game. Your ticks stay in this browser.`;
+ document.getElementById('foot').innerHTML=C.foot+` Base map: adapted from the YANIS GTA VI Community Map v18 by the GTA mapping community (CC BY 4.0, from ${SRC.map}), recoloured to match the in-game map with its printed labels removed. It is a fan reconstruction drawn from trailers before launch, so some roads and buildings may differ from the game. Your ticks stay in this browser.`;
  document.getElementById('grp').innerHTML=C.groups?C.groups.map(g=>{const a=I.filter(x=>x.c===c&&x.g===g);return `<button type="button" class="tg" data-g="${esc(g)}" aria-pressed="${st.grp[c]===g}">${esc(GL[g]||g)} <small>${a.filter(x=>st.done[x.id]).length}/${a.length}</small></button>`}).join(''):'';
  document.getElementById('areachip').innerHTML=area?`<button type="button" class="chip" id="clr">${esc(area.replace(/^@/,'').split(' · ')[0])} ✕</button>`:'';
  const hb=document.getElementById('hide');hb.hidden=!!C.sets;hb.setAttribute('aria-pressed',st.hide);hb.textContent=c==='b'?'Hide seen':'Hide found';

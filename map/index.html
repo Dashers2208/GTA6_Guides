@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 .top{background:linear-gradient(90deg,#2a0f4a,#7a1a63 70%,#c23a5e);color:#fff;padding:12px 16px}
 .top p{margin:2px 0 0;color:#ffd7e8;font-size:14px}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-#map{height:calc(100vh - 120px);min-height:460px;background:#2c67a4}
+#map{height:calc(100vh - 120px);min-height:460px;background:#1fb2db}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}#map{height:62vh}}
 .side{padding:12px 14px 24px;border-left:1px solid var(--line);max-height:calc(100vh - 120px);overflow:auto}
 @media(max-width:860px){.side{max-height:none;border-left:0}}
@@ -48,12 +48,12 @@ h2{font:400 20px Anton,Impact,sans-serif;margin:6px 0}
 <input id="q" type="search" placeholder="Search places: Leaf Links, Big Shots, Y Hotel…" aria-label="Search places">
 <ul class="res" id="res"></ul>
 <div id="known"></div>
-<p class="note">Teardrop = a named spot. Round = only the area is known, so search around it. Base map: YANIS GTA VI Community Map v18 (CC BY 4.0, via gtadb.org), a fan reconstruction drawn before launch; place names come from the community's list of in-game locations.</p>
+<p class="note">Teardrop = a named spot. Round = only the area is known, so search around it. Base map: adapted from the YANIS GTA VI Community Map v18 (CC BY 4.0, via gtadb.org) and recoloured to match the in-game map; it is a fan reconstruction drawn before launch; place names come from the community's list of in-game locations.</p>
 </aside>
 </main>
 <script src="leaflet.js"></script>
 <script src="labels.js?v=00169622"></script>
-<script src="core.js?v=edb40917"></script>
+<script src="core.js?v=50de88d3"></script>
 <script>
 {
 const esc=GMap.esc,L_=GMap.L_;
