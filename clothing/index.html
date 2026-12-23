@@ -116,7 +116,7 @@ button{font:inherit;color:inherit}
 <script src="../map/leaflet.js"></script>
 <script src="../map/labels.js?v=00169622"></script>
 <script src="../map/core.js?v=50de88d3"></script>
-<script src="../map/data.js?v=547c5009"></script>
+<script src="../map/data.js?v=2f04ecca"></script>
 <script>
 {
 const {P,I,K,A,R:BR}=window.D;
@@ -171,9 +171,9 @@ const CAT={
  t:{m:'coll',name:"Kenton's Treasures",unit:'complete',total:7,need:5,goal:'5 of 7 sets for 100%',
   tips:['Each set is a dive site of sunken treasure. Tick a set once you have every piece in it.','Kenton\'s dive shop gives the clues; a boat with scuba gear gets you out there from Watson Bay or Capri.','The first wreck from the story doesn\'t count. The list is Progress › Collections › Kenton\'s Treasures.'],
   foot:`Sets and treasure names follow ${SRC.ppk}. Only two dive sites have a published area so far, so the other five aren't pinned.`},
- h:{m:'coll',name:'AHOL Street Art',unit:'complete',total:11,need:0,goal:'112 scans · not needed for 100%',sets:'A',over:`AHOL's "Geographies of Trash" pieces aren't pinned: guides list them by set, and individual spots aren't published yet. ${SRC.ppa} has the set pages. Count them here as you scan.`,
-  tips:['Scan AHOL\'s junk sculptures with the WAiNK app; there are 112 in 11 sets.','They don\'t count toward the 100 WAiNK Locations, 100% or any trophy, so this one is for completionists.'],
-  foot:`Set names and counts follow ${SRC.ppa}.`},
+ h:{m:'coll',name:'AHOL Street Art',unit:'scanned',total:112,need:0,goal:'112 scans · not needed for 100%',groups:['Mattresses','Tires','Wheels','Fridges','Armchairs','TVs','Containers','Cones','Buckets','Pallets','Chairs'],
+  tips:['AHOL\'s "Geographies of Trash" are junk piles you scan with WAiNK: 112 pieces in 11 sets, all in Vice City, outdoors and usually beside a sidewalk.','Guides give each piece\'s district and its in-game number (like Mattress 133), so pins mark the district. The pause map adds each one under Exploration › Points of Interest › Ahol Sniffs Glue once you scan it.','They count toward Progress › Collections › Ahol Street Art, but not toward the 100 WAiNK Locations, 100% or any trophy.'],
+  foot:`Pieces, numbers and districts follow ${SRC.ppa}'s set pages. Round pins are the district only.`},
  o:{m:'coll',name:'1010 Murals',unit:'photographed',total:5,need:5,goal:'Missable · unlocks the 1010 Cheetah',
   tips:['Take a Snapmatic of each mural. They only register after you have seen the 1010 Snapmatic post early in Chapter 3; that post later disappears.','All five give a clue to a keypad garage on Salton\'s south tip, north of Slator Towing. Code 1010 opens it for the 1010 Cheetah (you pay to register it).'],
   foot:`Mural names, spots and the reward follow ${SRC.ppo}.`},
@@ -186,6 +186,13 @@ const CAT={
  p:{m:'expl',name:'Unique Playlists',unit:'scanned',total:5,need:5,goal:'2 playlists, 5 posters',
   tips:['Scan each poster with WAiNK. Four Sniper of La Perle posters unlock that playlist; the Vault Radio poster is a single scan.','The game doesn\'t show which posters you have already scanned, so tick them here.'],
   foot:`Poster spots follow ${SRC.ppp}.`},
+ v:{m:'disc',name:'Vehicle scans',unit:'scanned',total:277,need:200,goal:'200 of 277 models for 100%',groups:['Cars','SUVs, Pick-Ups, & 4x4s','ATVs','Motorcycles','Bicycles','Golf Carts','Boats','Aircraft','Utility Vehicles','Campers & RVs','Service'],nopin:true,
+  over:`Base models turn up in traffic, so they aren't pinned. Tick each one as you scan it; the Vehicle stats page has their stats.`,
+  tips:['Hold up on the D-pad to open WAiNK, aim at a vehicle and hold R1 (RB on Xbox). One scan logs the model under Progress › Vehicles.','100% needs 200 of the 277 base models. Boats and aircraft count; Standouts do not.','This list names 271 of the 277 models; the last few aren\'t identified yet.'],
+  foot:`Model list and classes follow our Vehicle stats page; the 277 total and the 200 needed follow the in-game Progress menu as reported by <a href="https://allthings.how/gta-6-how-many-vehicles-cars/" target="_blank" rel="noopener">AllThings.How</a>.`},
+ z:{m:'disc',name:'Standout scans',unit:'scanned',total:281,need:0,goal:'281 one-offs · own Progress tab',groups:['Cars','SUVs, Pick-Ups, & 4x4s','ATVs','Motorcycles','Bicycles','Boats','Aircraft','Utility Vehicles','Campers & RVs'],
+  tips:['Standouts are one-off versions of base models, logged on the Standout tab of Progress › Vehicles when you scan them with WAiNK.','They don\'t count toward the 200 vehicle scans for 100%, but many are the fastest or rarest cars in the game.','Pins show where each one is reported to park. Teardrop pins are a named spot; round pins are the area only.'],
+  foot:`Standouts and spots follow our Vehicle stats page, which draws on AlcastHQ and community reports.`},
  y:{m:'disc',name:'Snapmatic Animals',unit:'photographed',total:9,need:9,goal:"Bret's 9 legendary animals",
   tips:['Finish Bret\'s Target Decks first; he sends a clue for each animal.','They only show in dry weather, so wait out the rain.','Photograph each one with Snapmatic to log it.'],
   foot:`Animals, spots and requirements follow ${SRC.ppy}.`},
@@ -205,13 +212,13 @@ const CAT={
   tips:['Swim close enough and it registers; there is nothing to pick up.','29 of the 33 are in the waters around the Keys. Burg Facilities sit under yellow platforms you can see from a boat.','These are separate from Kenton\'s treasure sets.'],
   foot:`Names follow ${SRC.ppu}; locations follow ${SRC.u7}. ${SRC.gbu} maps the exact spots.`}};
 const GL={'No Flusher':'No Flusher tags',Peewees:'Peewees billboards',Read:'Magazines, books & comics',Jason:"Jason's styles",Lucia:"Lucia's styles",Tattoo:'Tattoo magazines'};
-const ORDER={coll:['c','k','t','h','o'],expl:['u','m','x','q','f','p','w'],disc:['b','y'],style:['s','r','n']};
+const ORDER={coll:['c','k','t','h','o'],expl:['u','m','x','q','f','p','w'],disc:['b','v','z','y'],style:['s','r','n']};
 let st={mode:'coll',cm:{coll:'c',expl:'u',disc:'b',style:'s'},done:{},cards:{},cnt:{},hide:false,grp:{b:'Birds',m:'Read',k:'Landmarks',s:'Casual & Street'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gta6-coll')||'{}'))}catch(e){}
 if(!st.cm)st.cm={};const DEF={coll:'c',expl:'u',disc:'b',style:'s'};for(const m in DEF)if(!CAT[st.cm[m]]||CAT[st.cm[m]].m!==m)st.cm[m]=(m==='coll'||m==='expl')&&CAT[st.cat]&&CAT[st.cat].m===m?st.cat:DEF[m];delete st.cat;delete st.catD;st.cnt=st.cnt||{};if(!DEF[st.mode])st.mode='coll';
 const H2M={collectibles:'coll',exploration:'expl',discoveries:'disc',clothing:'style'},M2H={coll:'collectibles',expl:'exploration',disc:'discoveries',style:'clothing'},TTL={coll:'Collectibles',expl:'Exploration',disc:'Discoveries',style:'Clothing'};
 const hm=location.hash.slice(1);if(H2M[hm])st.mode=H2M[hm];else if(document.body.dataset.mode)st.mode=document.body.dataset.mode;
-if(!st.grp||typeof st.grp!=='object')st.grp={b:'Birds',m:'Read'};st.grp.b=st.grp.b||'Birds';st.grp.m=st.grp.m||'Read';st.grp.k=st.grp.k||'Landmarks';st.grp.s=st.grp.s||'Casual & Street';delete st.bg;
+if(!st.grp||typeof st.grp!=='object')st.grp={b:'Birds',m:'Read'};st.grp.b=st.grp.b||'Birds';st.grp.m=st.grp.m||'Read';st.grp.k=st.grp.k||'Landmarks';st.grp.v=st.grp.v||'Cars';st.grp.z=st.grp.z||'Cars';st.grp.h=st.grp.h||'Mattresses';st.grp.s=st.grp.s||'Casual & Street';delete st.bg;
 const save=()=>{try{localStorage.setItem('gta6-coll',JSON.stringify(st))}catch(e){}};
 let q='',area='',focus='';
 const cur=()=>st.cm[st.mode];
@@ -236,7 +243,7 @@ function popupHTML(key,list){
 function drawPins(){
  layer.clearLayers();markers={};
  const c=cur(),over=document.getElementById('over');
- if(CAT[c].sets){over.hidden=false;over.innerHTML=CAT[c].over;return}
+ if(CAT[c].sets||CAT[c].nopin){over.hidden=false;over.innerHTML=CAT[c].over;return}
  over.hidden=true;
  const groups={};
  if(c==='b'){
@@ -284,9 +291,9 @@ function list(){
  const f=all.filter(x=>st.done[x.id]).length;
  S.textContent=`${f} of ${all.length} ${C.unit} · showing ${X.length}${area?' at '+ttlOf(area).split(' · ')[0]:''}`;
  Lst.innerHTML=X.map(x=>{const d=!!st.done[x.id];
-  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${!'bmsqyn'.includes(x.c)?` <small>#${x.n}</small>`:''}`;
-  const chips=x.c==='b'?(x.pl.length?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):'<span class="bd wide">Widespread</span>'):x.a?`<button type="button" class="ab" data-go="${x.id}">${x.p?(x.c==='s'?'':'Near ')+esc(x.pn)+(x.c==='s'?' · '+esc(x.a):''):esc(x.pn?x.pn+' · '+x.a:x.a)}${x.cty?' · '+esc(x.cty):''}</button>`:'<span class="bd wide">Location not published</span>';
-  const badge=x.c==='s'||x.c==='k'?'':x.who?`<span class="bd ${x.who[0]}">${esc(x.who)}</span>`:x.kind&&x.c==='m'&&x.g!=='Read'?`<span class="bd">${esc(x.kind)}</span>`:x.note?`<span class="bd ${esc(x.note.split(' ')[0])}">${esc(x.note)}</span>`:'';
+  const head=x.c==='f'?`#${x.n} ${esc(x.a)}`:`${esc(x.t)}${!'bmsqynhvz'.includes(x.c)?` <small>#${x.n}</small>`:''}`;
+  const chips=x.c==='b'?(x.pl.length?x.pl.map(p=>`<button type="button" class="ab" data-a="${esc(p)}">${esc(p)}</button>`).join(''):'<span class="bd wide">Widespread</span>'):x.a?`<button type="button" class="ab" data-go="${x.id}">${x.p?(x.c==='s'?'':'Near ')+esc(x.pn)+(x.c==='s'?' · '+esc(x.a):''):esc(x.pn?x.pn+' · '+x.a:x.a)}${x.cty?' · '+esc(x.cty):''}</button>`:x.ww?'<span class="bd wide">Seen in traffic</span>':'<span class="bd wide">Location not published</span>';
+  const badge='skhvz'.includes(x.c)?'':x.who?`<span class="bd ${x.who[0]}">${esc(x.who)}</span>`:x.kind&&x.c==='m'&&x.g!=='Read'?`<span class="bd">${esc(x.kind)}</span>`:x.note?`<span class="bd ${esc(x.note.split(' ')[0])}">${esc(x.note)}</span>`:'';
   return `<article class="it${d?' done':''}${x.id===focus?' sel':''}"><button type="button" class="ck" data-id="${x.id}" aria-pressed="${d}" aria-label="Mark ${esc(x.t)} ${d?'not ':''}${C.unit}">${CK}</button><div><h3>${head}</h3><p>${esc(x.d)}</p><div class="meta">${chips}${badge}${x.c==='b'&&x.pl.length>1?`<button type="button" class="ab" data-show="${x.id}">Show all on map</button>`:''}</div></div></article>`}).join('')||'<p>Nothing matches.</p>';
 }
 function render(){tabs();drawPins();list()}
