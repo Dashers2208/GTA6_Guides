@@ -12,6 +12,7 @@ window.G={CH:[],E:[],D:{},AKA:{},S:{
  ogend:["Overgear: all endings","https://overgear.com/guides/gta-6/endings/"],
  ppbu:["PowerPyx: Bricked Up","https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/"],
  psq:["Push Square: Passing the Torch","https://www.pushsquare.com/guides/gta-6-the-last-mile-passing-the-torch-pete-recover-petes-plane-walkthrough"],
+ mfhl:["MetaForge: Heavy Lifting","https://metaforge.app/gta-6/gta-6-heavy-lifting-walkthrough"],
  bcch:["BeatCop: choices, consequences and endings","https://beatcopgame.com/gta-6-choices-and-consequences-guide/"],
  u74:["U7BUY: Chapter 4 walkthrough","https://www.u7buy.com/blog/gta-6-chapter-4-walkthrough/"],
  gf:["GamesFuze: all story missions","https://gamesfuze.com/gta-6-wiki/missions/"],

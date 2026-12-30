@@ -56,7 +56,7 @@ nodes:[
  ["c4_UEB","c4ue",1,"Ultimate Edition boat","ms","$","free",0,"E"]
 ]});
 G.E.push(
- ["c4_OB","c4_AL"],["c4_AL","c4_POOL"],["c4_POOL","c4_CCARS"],["c4_CCARS","c4_LU"],["c4_LU","c4_PH"],["c4_PH","c4_FEE"],["c4_FEE","c4_HL"],
+ ["c4_OB","c4_AL"],["c4_AL","c4_POOL"],["c4_POOL","c4_CCARS"],["c4_CCARS","c4_LU"],["c4_LU","c4_PH"],["c4_PH","c4_FEE"],["c4_CCARS","c4_HL"],["c4_FEE","c4_AB"],["c4_FEE","c4_MG"],["c4_FEE","c4_TMB"],
  ["c4_FEE","c4_PS"],["c4_PS","c4_WI"],["c4_WI","c4_FE"],["c4_FE","c4_HD"],
  ["c4_HL","c4_AB"],["c4_AB","c4_CHP"],
  ["c4_HL","c4_MG"],["c4_MG","c4_BSG"],["c4_BSG","c4_AH"],["c4_AH","c4_CI"],["c4_CI","c4_DW"],["c4_DW","c4_PP"],["c4_PP","c4_TB"],
@@ -74,7 +74,7 @@ c4_CCARS:{g:"Santino (concierge)",w:"Status Auto Imports",t:"The concierge sends
 c4_LU:{g:"Valentina",w:"Downtown",t:"Follows Company Cars.",s:["Meet the lawyer Abe Gonzalez"],r:["Opens Party Hard, Shayna's call and It's a Date!"],src:["gtm4","bc4"]},
 c4_PH:{g:"Valentina",w:"Megamundo",t:"Follows Lawyer Up.",s:["Escort Andrés to Megamundo","Clear the conference room and stairwell","Land the helicopter on the helipad"],c:["A late shoot-or-kick option: same outcome"],src:["gtm4"]},
 c4_FEE:{g:"Abe Gonzalez",w:"BuckMe",t:"After Party Hard.",s:["Send $75,000 to Lucretia Law Group"],r:["Story continues (Heavy Lifting, Photo/Shoot)"],m:"Abe sends a second bill in Chapter 5, so keep cash coming in.",src:["gtm4","u74","bc4","mdb4"]},
-c4_HL:{g:"Raul",w:"Your storage locker, then Raul's houseboat",t:"After the fee.",s:["Deliver the hard drive to Raul","Tail Kordell's crew at Ajax Gym","Trap Nate in a tanning bed to search his phone"],r:["Starts the plan against Kordell's crew"],src:["gtm4","u74","mdb4"]},
+c4_HL:{g:"Raul",w:"Big House Storage, Crosstown, then Raul's houseboat",t:"Opens right after Company Cars (Bring Raul the Hard Drive). Lawyer Up isn't required, but Raul's next calls wait until you've paid Abe's fee.",s:["Deliver the hard drive to Raul","Tail Kordell's crew at Ajax Gym","Trap Nate in a tanning bed to search his phone"],r:["Starts the plan against Kordell's crew"],src:["gtm4","u74","mdb4","mfhl"]},
 c4_PS:{g:"Dre'Quan",w:"The Borough Condos, Tequesta",t:"Dre'Quan texts after you pay Abe's fee (one guide says after Party Hard).",s:["Photograph the Real Dimez from the helicopter","Chase Dre'Quan's kidnappers","Rescue him"],r:["$6,000","Roxy's and Bae-Luxe's W-10 SMG variants"],src:["ppxps","vps","gtm4"]},
 c4_WI:{g:"Dre'Quan",w:"Klub VYB",t:"After Photo/Shoot.",s:["Meet Royce Jones, VYB's owner, about reopening the club"],src:["u74","gtm4"]},
 c4_FE:{g:"Dre'Quan",w:"Starfish Island mansion",t:"After Watch It; starts at the Jack of Hearts.",s:["Get past the guards and the tiger","Find the key card and the hidden room (use the toy hand holding a microphone on the mural)","Escape by speedboat"],c:["Rock-paper-scissors decides who handles the key"],r:["$10,000"],src:["gtm4"]},
