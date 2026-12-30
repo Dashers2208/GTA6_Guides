@@ -62,7 +62,7 @@ G.E.push(
  ["c4_FEE","c4_AB"],["c4_AB","c4_CHP"],["c4_CHP","c4_PP"],
  ["c4_FEE","c4_PS"],["c4_PS","c4_WI"],["c4_WI","c4_FE"],["c4_FE","c4_HD"],
  ["c4_TB","c4_VCIA"],["c4_FC","c4_VCIA"],["c4_HD","c4_VCIA"],["c4_VCIA","c4_SUN"],["c4_SUN","c4_SFZ"],
- ["c4_POOL","c4_PETE",1],["c4_PETE","c4_PETED"],["c4_PH","c4_BD",1],["c4_BD","c4_PP",1],["c4_BD","c4_IMPAL",1],["c4_LU","c4_SHAY",1],["c4_LU","c4_DATE",1],["c4_PH","c4_EDDIE",1],["c4_PS","c4_GIFT",1],["c4_MAMBA","DD"],["c4_VCIA","c4_YAS",1],
+ ["c4_POOL","c4_PETE",1],["c4_PETE","c4_PETED"],["c4_PH","c4_BD",1],["c4_BD","c4_PP",1],["c4_BD","c4_IMPAL",1],["c4_LU","c4_SHAY",1],["c4_HL","c4_DATE",1],["c4_PH","c4_EDDIE",1],["c4_PS","c4_GIFT",1],["c4_MAMBA","DD"],["c4_VCIA","c4_YAS",1],
  ["c4_SFZ","c5_BIH"],["WL","c4_MAMBA",1]
 );
 Object.assign(G.D,{
@@ -99,7 +99,7 @@ c4_PETED:{g:"Pilot Pete",w:"Airfields in Mariana, Kelly and Leonard counties",t:
 c4_BD:{g:"Andrea",w:"A bar in Millport",t:"Opens after Party Hard, and only if your getaway driver never showed during The Cartel Heist.",s:["Find Felipe and catch him"],c:["Kill him: $20,000","Spare him: his '80 Impaler later. You can't get both"],m:"Gone once you start Power Play. Buy the Jack Sheepe H&L .38 at Biff's Gun Supply while you're in Millport.",src:["bc4","mdb4","bcch"]},
 c4_IMPAL:{g:"Felipe",w:"Chapel near Lost Heaven cemetery, Millport",t:"Only if you spared Felipe.",s:["Collect the car and register it (about $1,050)"],src:["bc4"]},
 c4_SHAY:{g:"Shayna",w:"Hamlet to Southside",t:"Shayna calls when Lucia drives near the Hamlet prison. Most guides say after Lawyer Up, but it can come in Chapter 3: one guide spans Chapters 3–4, and we got it in Chapter 3.",s:["Pick up Shayna from prison and take her to Raph's house"],c:["Negotiate: about $1,200","Clear three gang members: about $5,000–$6,500"],m:"Timed; lost for good if the timer runs out.",src:["bc4"]},
-c4_DATE:{g:"",w:"",t:"Listed after Lawyer Up by one guide.",s:["Details not yet confirmed by the guides used here"],src:["gtm4"]},
+c4_DATE:{g:"Lucia",w:"Courtyard Bar, Stockyard",t:"Appears on the map once Heavy Lifting is done.",s:["Meet at the Courtyard Bar and buy one drink"],r:["A Jason and Lucia relationship boost"],tip:"About two minutes long. Skipping it has no other effect, but relationship feeds into the ending.",src:["eg4d","nf4"]},
 c4_EDDIE:{g:"Eddie Acosta",w:"Rooftop party, Heathcliff Heights",t:"Eddie invites you.",s:["Hear his NFT pitch"],c:["Pay him, intimidate him or refuse"],src:["bc4","gtm4"]},
 c4_GIFT:{g:"Dre'Quan",w:"Alley behind the body shop, La Perle",t:"After you save Dre'Quan in Photo/Shoot, find the Dre'Quan's Gift marker.",s:["Collect the Nagasaki SFB 1000 and register it ($3,150)"],m:"Before Chapter 4 ends.",src:["bc4","gtm4"]},
 c4_MAMBA:{g:"Randy",w:"Mansion in Leaf Links; Thrax location not listed",t:"New Wish List entries.",s:["Find the Mamba GTC's key inside the mansion first (the Key Cloner doesn't work)","Track down the Truffade Thrax"],m:"Before Chapter 4 ends.",src:["bc4"]},

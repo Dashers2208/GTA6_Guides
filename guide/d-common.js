@@ -13,6 +13,8 @@ window.G={CH:[],E:[],D:{},AKA:{},S:{
  ppbu:["PowerPyx: Bricked Up","https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/"],
  psq:["Push Square: Passing the Torch","https://www.pushsquare.com/guides/gta-6-the-last-mile-passing-the-torch-pete-recover-petes-plane-walkthrough"],
  mfhl:["MetaForge: Heavy Lifting","https://metaforge.app/gta-6/gta-6-heavy-lifting-walkthrough"],
+ eg4d:["eGamers: It's a Date","https://egamers.io/gta-6-its-a-date-guide-one-drink-at-the-courtyard-bar-for-a-jason-and-lucia-relationship-boost/"],
+ nf4:["NoobFeed: Lucia's Chapter 4 optional missions","https://www.noobfeed.com/articles/gta-6-lucias-optional-missions-chapter-4"],
  bcch:["BeatCop: choices, consequences and endings","https://beatcopgame.com/gta-6-choices-and-consequences-guide/"],
  u74:["U7BUY: Chapter 4 walkthrough","https://www.u7buy.com/blog/gta-6-chapter-4-walkthrough/"],
  gf:["GamesFuze: all story missions","https://gamesfuze.com/gta-6-wiki/missions/"],
